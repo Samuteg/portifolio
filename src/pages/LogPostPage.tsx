@@ -93,7 +93,7 @@ const createMarkdownComponents = (ids: Map<number, string>) => ({
 });
 
 const TableOfContents = ({ headings, activeId }: { headings: LogHeading[]; activeId: string }) => (
-  <div className="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto px-6 py-8 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+  <div className="sticky top-24 px-6 py-8">
     <p className="meta mb-4">Neste artigo</p>
     <nav aria-label="Neste artigo" className="flex flex-col gap-1">
       {headings.map((heading) => (

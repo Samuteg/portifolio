@@ -4,4 +4,28 @@
     <loc>https://samuteg.vercel.app/</loc>
     <priority>1.0</priority>
   </url>
+  <url>
+    <loc>https://samuteg.vercel.app/services</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://samuteg.vercel.app/skills</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://samuteg.vercel.app/projects</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://samuteg.vercel.app/experiences</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://samuteg.vercel.app/contact</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://samuteg.vercel.app/devlogs</loc>
+    <priority>0.8</priority>
+  </url>
 </urlset>

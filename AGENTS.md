@@ -48,7 +48,9 @@ pnpm test -- --watch  # Vitest watch mode
 - Loader: `src/content/logs.ts` — eager raw glob (`import.meta.glob` with `?raw`), frontmatter parser, sorted by date desc.
 - Post pages: `src/pages/LogPostPage.tsx` — standalone page at `/log/<slug>` (no router: `App.tsx` branches on `window.location.pathname`; Vercel rewrite `/log/:slug` → `/index.html`). Syntax highlight via `rehype-highlight` — token palette lives in `index.css` (`.blog-pre` + `.hljs-*`, code panels always dark).
 - To publish a post: create `content/logs/<slug>.md`. No code changes needed.
+- **Creating a post**: `node scripts/new-devlog.mjs --title "Título" --tag react --tag typescript [--date YYYY-MM-DD] [--image /log-images/slug.webp] [--image-alt "Alt"]` — gerador de slug a partir do título, recusa sobrescrever. Edite o arquivo gerado diretamente.
 - `scripts/migrate-logs.mjs` — one-off script that migrated the 22 existing posts from the old Astro blog (kept for reference).
+- **Home page**: `HomePage.tsx` exibe os 4 logs mais recentes em uma grade, com link "ver todos" → `/devlogs`.
 
 ## Conventions
 

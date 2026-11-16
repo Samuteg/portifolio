@@ -10,6 +10,7 @@ const services = [
     description:
       "Criação de sites modernos, responsivos e totalmente otimizados com as melhores tecnologias do mercado. React, Next.js, Tailwind e muito mais.",
     tags: ["React", "Next.js", "Node.js", "APIs"],
+    cta: "Solicitar projeto",
   },
   {
     icon: Palette,
@@ -17,6 +18,7 @@ const services = [
     description:
       "Interfaces belas, intuitivas e centradas no usuário. Foco em experiência, acessibilidade e design moderno que encanta.",
     tags: ["Figma", "Prototipação", "Design System"],
+    cta: "Solicitar projeto",
   },
   {
     icon: Settings,
@@ -24,6 +26,7 @@ const services = [
     description:
       "Ferramentas personalizadas para automatizar processos. Bots, scrapers, CLI tools e integrações que economizam tempo.",
     tags: ["Python", "Go", "CLI", "APIs"],
+    cta: "Solicitar projeto",
   },
   {
     icon: Smartphone,
@@ -31,6 +34,7 @@ const services = [
     description:
       "Desenvolvimento de aplicações multiplataforma para Android e iOS com interfaces elegantes e performance nativa.",
     tags: ["React Native", "PWA", "Mobile-first"],
+    cta: "Solicitar projeto",
   },
 ];
 
@@ -69,12 +73,22 @@ const ServicesPage = () => {
                   <p className="text-ink-soft text-sm leading-relaxed mb-4">
                     {service.description}
                   </p>
-                  <div className="flex flex-wrap gap-1.5">
-                    {service.tags.map((tag) => (
-                      <span key={tag} className="tag">
-                        {tag}
-                      </span>
-                    ))}
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="flex flex-wrap gap-1.5">
+                      {service.tags.map((tag) => (
+                        <span key={tag} className="tag">
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                    <a
+                      href="https://www.99freelas.com.br/user/Samuteg10"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-quiet shrink-0 text-xs"
+                    >
+                      {service.cta}
+                    </a>
                   </div>
                 </Reveal>
               </li>

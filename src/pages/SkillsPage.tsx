@@ -21,6 +21,7 @@ import {
   Palette,
   Bot,
   Rocket,
+  Smartphone,
   type LucideIcon,
 } from "lucide-react";
 
@@ -55,6 +56,10 @@ const marqueeItems: { label: string; icon: LucideIcon }[] = [
   { label: "JavaScript", icon: Code },
   { label: "Automação", icon: Bot },
   { label: "Deployment", icon: Rocket },
+  { label: "TypeScript", icon: Braces },
+  { label: "Python", icon: Code },
+  { label: "Astro", icon: FileCode },
+  { label: "React Native", icon: Smartphone },
 ];
 
 const MarqueeGroup = ({ hidden = false }: { hidden?: boolean }) => (
@@ -144,6 +149,8 @@ export default function SkillsPage() {
                 { icon: <Code className="w-4 h-4" />, label: "JavaScript", level: 4 },
                 { icon: <Layers className="w-4 h-4" />, label: "React", level: 4 },
                 { icon: <Globe className="w-4 h-4" />, label: "Next.js", level: 4 },
+                { icon: <FileCode className="w-4 h-4" />, label: "Astro", level: 4 },
+                { icon: <Braces className="w-4 h-4" />, label: "TypeScript", level: 4 },
                 { icon: <FileCode className="w-4 h-4" />, label: "Responsive Design", level: 5 },
               ]}
             />
@@ -156,6 +163,7 @@ export default function SkillsPage() {
                 { icon: <Server className="w-4 h-4" />, label: "Fastify", level: 4 },
                 { icon: <Cpu className="w-4 h-4" />, label: "Golang", level: 3 },
                 { icon: <Code className="w-4 h-4" />, label: "Java", level: 4 },
+                { icon: <Code className="w-4 h-4" />, label: "Python", level: 3 },
                 { icon: <Globe className="w-4 h-4" />, label: "REST APIs", level: 5 },
                 { icon: <Database className="w-4 h-4" />, label: "MongoDB / SQLite", level: 4 },
               ]}
@@ -174,6 +182,44 @@ export default function SkillsPage() {
               ]}
             />
           </div>
+
+          <Reveal className="px-4 sm:px-6 py-8">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-px border border-line rounded-md overflow-hidden bg-line">
+              <div className="bg-card2 px-5 py-4">
+                <p className="font-mono text-[0.62rem] uppercase tracking-[0.08em] text-accent-text mb-1">
+                  Frontend
+                </p>
+                <p className="text-ink text-sm">
+                  React · Next.js · Astro · TypeScript
+                </p>
+                <a href="/projects" className="text-xs text-ink-mute hover:text-accent-text transition-colors">
+                  Ver projetos ↗
+                </a>
+              </div>
+              <div className="bg-card2 px-5 py-4">
+                <p className="font-mono text-[0.62rem] uppercase tracking-[0.08em] text-accent-text mb-1">
+                  Backend
+                </p>
+                <p className="text-ink text-sm">
+                  Java · Go · Node.js · APIs
+                </p>
+                <a href="/projects" className="text-xs text-ink-mute hover:text-accent-text transition-colors">
+                  Ver projetos ↗
+                </a>
+              </div>
+              <div className="bg-card2 px-5 py-4">
+                <p className="font-mono text-[0.62rem] uppercase tracking-[0.08em] text-accent-text mb-1">
+                  Ferramentas
+                </p>
+                <p className="text-ink text-sm">
+                  Docker · Git · Linux · CI/CD
+                </p>
+                <a href="/projects" className="text-xs text-ink-mute hover:text-accent-text transition-colors">
+                  Ver projetos ↗
+                </a>
+              </div>
+            </div>
+          </Reveal>
         </div>
       </section>
     </PageTransition>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#0a0a0a"/>
+  <!-- top accent rule -->
+  <rect y="0" width="1200" height="3" fill="#FCA311"/>
+  <!-- subtle grid -->
+  <g stroke="rgba(252,163,17,0.06)" stroke-width="1">
+    <line x1="0" y1="120" x2="1200" y2="120"/>
+    <line x1="0" y1="315" x2="1200" y2="315"/>
+    <line x1="0" y1="510" x2="1200" y2="510"/>
+    <line x1="240" y1="0" x2="240" y2="630"/>
+    <line x1="480" y1="0" x2="480" y2="630"/>
+    <line x1="720" y1="0" x2="720" y2="630"/>
+    <line x1="960" y1="0" x2="960" y2="630"/>
+  </g>
+  <!-- large watermark monogram -->
+  <text x="940" y="470" font-family="DM Mono, ui-monospace, monospace" font-size="420" font-weight="500" fill="rgba(252,163,17,0.05)" text-anchor="middle" style="letter-spacing:-0.04em">S</text>
+  <!-- prompt -->
+  <g font-family="DM Mono, ui-monospace, monospace" font-size="22" letter-spacing="0.14em">
+    <text x="80" y="130" fill="#FCA311">~/full-stack</text>
+    <text x="80" y="160" fill="rgba(255,255,255,0.38)">react · java · go · automação</text>
+  </g>
+  <!-- name -->
+  <text x="80" y="360" font-family="Playfair Display, Georgia, serif" font-size="96" font-weight="500" fill="#f0ece8" style="letter-spacing:-0.02em">Samuel</text>
+  <!-- role -->
+  <text x="80" y="432" font-family="DM Mono, ui-monospace, monospace" font-size="26" letter-spacing="0.16em" fill="#FCA311">DESENVOLVEDOR FULL-STACK</text>
+  <!-- bottom bar -->
+  <rect x="80" y="500" width="84" height="2" fill="#FCA311"/>
+  <text x="176" y="507" font-family="DM Mono, ui-monospace, monospace" font-size="16" letter-spacing="0.12em" fill="rgba(255,255,255,0.4)">samuteg.vercel.app</text>
+</svg>

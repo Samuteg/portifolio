@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 type OrbitImage = {
-  src: string;
-  alt: string;
+  src?: string;
+  alt?: string;
+  icon?: ReactNode;
   angle: number; // degrees from top
 };
 
@@ -16,6 +17,7 @@ const DEFAULT_IMAGES: OrbitImage[] = [
 
 type OrbitImagesProps = {
   images?: OrbitImage[];
+  center?: ReactNode;
   radius?: string;
   duration?: number;
   className?: string;
@@ -24,6 +26,7 @@ type OrbitImagesProps = {
 
 export default function OrbitImages({
   images = DEFAULT_IMAGES,
+  center,
   radius = "clamp(150px, 20vw, 280px)",
   duration = 22,
   className = "",
@@ -65,15 +68,20 @@ export default function OrbitImages({
       onBlur={() => setHover(false)}
       tabIndex={0}
       role="img"
-      aria-label="Órbita de habilidades"
+      aria-label="Órbita de tecnologias"
     >
       <div className="orbit-center" aria-hidden="true" />
+      {center && (
+        <div className="orbit-core" aria-hidden="true">
+          {center}
+        </div>
+      )}
       {images.map((img, i) => {
         const step = 360 / count;
         const baseAngle = img.angle + i * 0;
         return (
           <div
-            key={img.src + i}
+            key={img.icon ? `icon-${i}` : `${img.src ?? "img"}-${i}`}
             className="orbit-item"
             style={
               {
@@ -83,13 +91,22 @@ export default function OrbitImages({
               } as React.CSSProperties
             }
           >
-            <img
-              src={img.src}
-              alt={img.alt}
-              loading="lazy"
-              decoding="async"
-              className="orbit-img"
-            />
+            {img.icon ? (
+              <span
+                aria-hidden="true"
+                className="orbit-icon flex items-center justify-center text-accent-text"
+              >
+                {img.icon}
+              </span>
+            ) : (
+              <img
+                src={img.src}
+                alt={img.alt}
+                loading="lazy"
+                decoding="async"
+                className="orbit-img"
+              />
+            )}
           </div>
         );
       })}

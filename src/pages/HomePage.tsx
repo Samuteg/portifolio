@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { track } from "@vercel/analytics/react";
 import { ArrowRight, Github, X, Send } from "lucide-react";
 import { LinkedinIcon, XIcon, InstagramIcon } from "../icons/SocialIcons";
 import PageTransition from "../components/PageTransition";
@@ -14,6 +15,59 @@ const socials = [
 ];
 
 const WHATSAPP_NUMBER = "551158491828";
+
+const techIcons = [
+  {
+    name: "React",
+    svg: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="#61DAFB" strokeWidth="1.5" aria-hidden="true">
+        <ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(-18 12 12)" />
+        <ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(18 12 12)" />
+        <ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(72 12 12)" />
+        <circle cx="12" cy="12" r="1.7" fill="#61DAFB" />
+      </svg>
+    ),
+  },
+  {
+    name: "Java",
+    svg: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="#F89820" strokeWidth="1.5" aria-hidden="true">
+        <path d="M4 10h13v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z" />
+        <path d="M4 10a2 2 0 0 1 2-2h15a2 2 0 0 1 2 2v2" />
+        <path d="M17 6v2" strokeLinecap="round" />
+        <path d="M21 10c0 2.5-2.5 3.5-4.5 3.5" strokeLinecap="round" />
+      </svg>
+    ),
+  },
+  {
+    name: "Go",
+    svg: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="#00ACD7" strokeWidth="1.5" aria-hidden="true">
+        <path d="M12 2 21.5 7.5 21.5 16.5 12 22 2.5 16.5 2.5 7.5Z" strokeLinejoin="round" />
+        <path d="M12 7v10" strokeLinecap="round" />
+        <path d="M8 12h7" strokeLinecap="round" />
+      </svg>
+    ),
+  },
+  {
+    name: "Node.js",
+    svg: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="#5FA55A" strokeWidth="1.5" aria-hidden="true">
+        <path d="M12 2 21.5 7.5 21.5 16.5 12 22 2.5 16.5 2.5 7.5Z" strokeLinejoin="round" />
+        <path d="M12 7v10" strokeLinecap="round" />
+        <path d="M8 12h7" strokeLinecap="round" />
+      </svg>
+    ),
+  },
+  {
+    name: "Astro",
+    svg: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="#FF5C00" strokeWidth="1.5" aria-hidden="true">
+        <path d="M12 2 14.5 7.2 20 8.6l-4 3.9 1.2 5.5L12 16.3 6.8 18l1.2-5.5-4-3.9 5.5-1.4Z" strokeLinejoin="round" />
+      </svg>
+    ),
+  },
+];
 
 const HomePage = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -59,6 +113,7 @@ const HomePage = () => {
 
   const handleHireClick = (e: React.MouseEvent) => {
     e.preventDefault();
+    track("click_contact");
     setIsModalOpen(true);
   };
 
@@ -66,6 +121,7 @@ const HomePage = () => {
     e.preventDefault();
     const text = `Olá, Samuel! Meu nome é ${formData.name} (${formData.email}).\n\nMensagem: ${formData.message}`;
     const encodedText = encodeURIComponent(text);
+    track("submit_contact_form");
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodedText}`, "_blank");
     setIsModalOpen(false);
     setFormData({ name: "", email: "", message: "" });
@@ -88,7 +144,7 @@ const HomePage = () => {
           <div className="flex-1 grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] items-center gap-10 lg:gap-14 px-4 sm:px-6 py-12 lg:py-16">
             <Reveal>
               <p className="font-mono text-xs text-accent-text tracking-wide mb-6">
-                ~/full-stack — react · java · go · automação
+                ~/full-stack developer
               </p>
 
               <h1 className="font-display text-[clamp(3rem,7vw,5.25rem)] font-medium leading-[1.02] tracking-[-0.02em] text-ink mb-6">
@@ -97,10 +153,9 @@ const HomePage = () => {
               </h1>
 
               <p className="text-ink-soft text-[0.95rem] leading-relaxed max-w-lg mb-8">
-                Desenvolvedor focado em construir soluções eficientes e funcionais,
-                com experiência em Java, React e Go. Forte interesse em sistemas,
-                automação e projetos que combinam lógica, design e uma experiência
-                de usuário sólida.
+                Construindo aplicações, sistemas e ferramentas que resolvem
+                problemas reais. React, Java, Go e Node.js em uma stack única,
+                conectando interfaces modernas, lógica de negócio e automação.
               </p>
 
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mb-9">
@@ -110,17 +165,15 @@ const HomePage = () => {
                   onClick={handleHireClick}
                   className="btn-primary"
                 >
-                  Me contrate
+                  Contratar Samuel
                   <ArrowRight size={16} aria-hidden="true" />
                 </button>
                 <a
-                  href="https://github.com/Samuteg"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="/projects"
                   className="btn-quiet"
                 >
-                  <Github size={16} aria-hidden="true" />
-                  Ver GitHub
+                  <ArrowRight size={16} aria-hidden="true" />
+                  Ver projetos ↗
                 </a>
               </div>
 
@@ -142,13 +195,19 @@ const HomePage = () => {
 
             <Reveal variant="scale" className="max-w-md w-full justify-self-center lg:justify-self-end">
               <OrbitImages
-                images={[
-                  { src: profile, alt: "Samuel", angle: 0 },
-                  { src: "/log-images/primeiro-post.webp", alt: "Primeiro post", angle: 72 },
-                  { src: "/log-images/por-que-migrei-meu-blog-para-keystatic-em-vez-de-apenas-usar-markdown.webp", alt: "Keystatic", angle: 144 },
-                  { src: "/log-images/task-nest-a-jornada-de-construir-um-full-stack-real.webp", alt: "Full Stack", angle: 216 },
-                  { src: "/log-images/structs-em-go-organizando-dados-de-forma-clara.webp", alt: "Go", angle: 288 },
-                ]}
+                images={techIcons.map((t) => ({
+                  icon: t.svg,
+                  angle: t.name === "React" ? 0 : t.name === "Java" ? 72 : t.name === "Go" ? 144 : t.name === "Node.js" ? 216 : 288,
+                }))}
+                center={
+                  <img
+                    src={profile}
+                    alt="Samuel"
+                    loading="eager"
+                    fetchPriority="high"
+                    decoding="async"
+                  />
+                }
                 radius="clamp(170px, 20vw, 260px)"
                 duration={20}
               />

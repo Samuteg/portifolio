@@ -19,7 +19,6 @@ import CertificadoSpringFundamentosFoto from "../assets/fundamentoSpringFoto.web
 import CertificadoSpringFoto from "../assets/cursoSpringFoto.webp";
 import CertificadoClaudeFoto from "../assets/claude101ft.webp";
 import CertificadoBdIAft from "../assets/CertificadoBradescoIAft.webp";
-import CertificadoNodeft from "../assets/NodeJsFt.webp";
 
 const experiences = [
   {
@@ -35,13 +34,19 @@ const experiences = [
       "Automações e scripts para processos empresariais",
       "Integração com APIs de terceiros",
     ],
+    deliveries: [
+      "Landing pages corporativas em React e Next.js para clientes de e-commerce",
+      "Sistemas de gestão interna com painéis e CRUD em Node.js + Express",
+      "Scripts de automação em Python para relatórios e integração de APIs",
+      "Aplicações CLI em Go para tarefas repetitivas do dia a dia",
+    ],
     current: true,
   },
 ];
 
 const education = [
   {
-    title: "Aprendizado Contínuo",
+    title: "Formação e Desenvolvimento Contínuo",
     institution: "Autodidata",
     period: "2024 — Presente",
     description:
@@ -104,7 +109,7 @@ const certificates = [
     org: "Rocketseat",
   },
   {
-    pdf: CertificadoJava,
+    pdf: CertificadoJavaFundamentos,
     image: CertificadoJava,
     alt: "Certificado Java Intermediário",
     title: "Java Intermediário",
@@ -213,6 +218,28 @@ const ExperiencesPage = () => {
                         </li>
                       ))}
                     </ul>
+                  )}
+
+                  {exp.deliveries && (
+                    <div className="mt-5">
+                      <p className="font-mono text-[0.62rem] uppercase tracking-[0.08em] text-accent-text mb-2">
+                        Entregas concretas
+                      </p>
+                      <ul className="space-y-1.5 max-w-2xl">
+                        {exp.deliveries.map((d) => (
+                          <li
+                            key={d}
+                            className="flex items-start gap-2 text-sm text-ink-soft"
+                          >
+                            <span
+                              className="mt-1.5 h-1.5 w-1.5 rounded-full bg-accent-text shrink-0"
+                              aria-hidden="true"
+                            />
+                            <span>{d}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                   )}
                 </div>
               ))}

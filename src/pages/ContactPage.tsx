@@ -1,4 +1,6 @@
+import { useState } from "react";
 import { Mail, MapPin, Send, Github, ExternalLink, ArrowUpRight } from "lucide-react";
+import { track } from "@vercel/analytics/react";
 import { LinkedinIcon, XIcon, InstagramIcon } from "../icons/SocialIcons";
 import PageTransition from "../components/PageTransition";
 import SectionHeader from "../components/SectionHeader";
@@ -47,6 +49,23 @@ const socialLinks = [
 ];
 
 const ContactPage = () => {
+  const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const [sent, setSent] = useState(false);
+
+  const handleChange = (field: keyof typeof form, value: string) => {
+    setForm((prev) => ({ ...prev, [field]: value }));
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const text = `Olá, Samuel! Meu nome é ${form.name} (${form.email}).\n\n${form.message}`;
+    track("submit_contact_form");
+    window.open(`https://wa.me/551158491828?text=${encodeURIComponent(text)}`, "_blank");
+    setForm({ name: "", email: "", message: "" });
+    setSent(true);
+    setTimeout(() => setSent(false), 4000);
+  };
+
   return (
     <PageTransition>
       <section className="page-section">
@@ -65,15 +84,63 @@ const ContactPage = () => {
               <p className="text-ink-soft text-sm leading-relaxed mb-6">
                 Me conta o que você precisa — respondo em até 24h.
               </p>
+
+              {sent ? (
+                <div className="flex items-center gap-2 text-accent-text text-sm font-medium">
+                  <Send size={15} aria-hidden="true" />
+                  Mensagem preparada para o WhatsApp.
+                </div>
+              ) : (
+                <form onSubmit={handleSubmit} className="space-y-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <label className="field">
+                      <span>Nome</span>
+                      <input
+                        type="text"
+                        required
+                        value={form.name}
+                        onChange={(e) => handleChange("name", e.target.value)}
+                        placeholder="Seu nome"
+                      />
+                    </label>
+                    <label className="field">
+                      <span>E-mail</span>
+                      <input
+                        type="email"
+                        required
+                        value={form.email}
+                        onChange={(e) => handleChange("email", e.target.value)}
+                        placeholder="vo@exemplo.com"
+                      />
+                    </label>
+                  </div>
+                  <label className="field">
+                    <span>Mensagem</span>
+                    <textarea
+                      rows={4}
+                      required
+                      value={form.message}
+                      onChange={(e) => handleChange("message", e.target.value)}
+                      placeholder="Me conta do seu projeto..."
+                      className="resize-y"
+                    />
+                  </label>
+                  <button type="submit" className="btn-primary w-full sm:w-auto">
+                    <Send size={16} aria-hidden="true" />
+                    Enviar mensagem
+                    <ArrowUpRight size={13} aria-hidden="true" />
+                  </button>
+                </form>
+              )}
+
               <a
                 href="https://www.99freelas.com.br/user/Samuteg10"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-primary"
+                className="btn-quiet mt-3 inline-flex"
               >
-                <Send size={16} aria-hidden="true" />
-                Solicitar orçamento
-                <ExternalLink size={13} aria-hidden="true" />
+                <ExternalLink size={14} aria-hidden="true" />
+                Contratar pelo 99Freelas
               </a>
             </div>
           </Reveal>

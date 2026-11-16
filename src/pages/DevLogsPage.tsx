@@ -3,7 +3,7 @@ import { ArrowUpRight, ChevronDown } from "lucide-react";
 import PageTransition from "../components/PageTransition";
 import SectionHeader from "../components/SectionHeader";
 import Reveal from "../components/Reveal";
-import { formatLogDate, logPosts } from "../content/logs";
+import { formatLogDate, logPosts, logReadingTime } from "../content/logs";
 
 const PREVIEW_COUNT = 4;
 
@@ -61,6 +61,17 @@ const DevLogsPage = () => {
                     <p className="text-ink-soft text-sm leading-relaxed line-clamp-2 mb-4">
                       {post.description}
                     </p>
+
+                    {post.tags && post.tags.length > 0 && (
+                      <div className="flex flex-wrap gap-1.5 mb-4">
+                        {post.tags.map((tag) => (
+                          <span key={tag} className="tag">
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+
                     <span className="mt-auto inline-flex items-center gap-1.5 font-mono text-[0.65rem] uppercase tracking-[0.08em] text-ink-mute group-hover:text-accent-text transition-colors">
                       ler artigo
                       <ArrowUpRight
@@ -68,6 +79,9 @@ const DevLogsPage = () => {
                         aria-hidden="true"
                         className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                       />
+                    </span>
+                    <span className="mt-auto ml-auto font-mono text-[0.62rem] uppercase tracking-[0.08em] text-ink-mute">
+                      {logReadingTime(post.body)} min de leitura
                     </span>
                   </a>
                 </Reveal>

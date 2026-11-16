@@ -13,7 +13,6 @@ import CertificadoSpringFundamentos from "../assets/Certificado_Fundamentos_do_S
 import CertificadoSpring from "../assets/Certificado_Minicurso_de_JavaSpring.pdf";
 import CertificadoClaude from "../assets/claude101.pdf";
 import CertificadoBdIA from "../assets/certificadoFundIAMicrosoft.pdf";
-import CertificadoNode from "../assets/NodejsCurso.pdf";
 
 import CertificadoJavaFundamentosFoto from "../assets/CertificadoFundamentosFoto.webp";
 import CertificadoSpringFundamentosFoto from "../assets/fundamentoSpringFoto.webp";
@@ -143,14 +142,6 @@ const certificates = [
     title: "Microsoft",
     tech: "IA",
     org: "Microsoft",
-  },
-  {
-    pdf: CertificadoNode,
-    image: CertificadoNodeft,
-    alt: "Certificado Node JS",
-    title: "Node Js",
-    tech: "Node JS",
-    org: "Instituto Federal",
   },
 ];
 

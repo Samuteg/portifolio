@@ -2,6 +2,7 @@ import { ExternalLink, Github, Star, Calendar } from "lucide-react";
 import PageTransition from "../components/PageTransition";
 import SectionHeader from "../components/SectionHeader";
 import Reveal from "../components/Reveal";
+import ThreeDCard from "../components/ThreeDCard";
 import devbox_print from "../assets/debox_print.webp";
 import taskprint from "../assets/taskprint.webp";
 import blog_print from "../assets/blog_print.png";
@@ -84,36 +85,38 @@ const FeaturedCard = ({ project, index }: { project: (typeof projects)[number]; 
         />
       </div>
 
-      <div className="flex flex-col justify-center p-6 sm:p-8">
-        <div className="flex flex-wrap items-center gap-3 mb-2.5">
-          <h3 className="section-title">{project.title}</h3>
-          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-accent-wash border border-line font-mono text-[0.6rem] uppercase tracking-[0.06em] text-accent-text">
-            <Star size={10} fill="currentColor" aria-hidden="true" />
-            destaque
-          </span>
-        </div>
-
-        <p className="text-ink-soft text-sm leading-relaxed mb-4">
-          {project.description}
-        </p>
-
-        <div className="flex flex-wrap gap-1.5 mb-4">
-          {project.tags.map((tag) => (
-            <span key={tag} className="tag">
-              {tag}
+      <ThreeDCard maxTilt={6} scaleOnHover={1.015} glare>
+        <div className="flex flex-col justify-center p-6 sm:p-8">
+          <div className="flex flex-wrap items-center gap-3 mb-2.5">
+            <h3 className="section-title">{project.title}</h3>
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-accent-wash border border-line font-mono text-[0.6rem] uppercase tracking-[0.06em] text-accent-text">
+              <Star size={10} fill="currentColor" aria-hidden="true" />
+              destaque
             </span>
-          ))}
+          </div>
+
+          <p className="text-ink-soft text-sm leading-relaxed mb-4">
+            {project.description}
+          </p>
+
+          <div className="flex flex-wrap gap-1.5 mb-4">
+            {project.tags.map((tag) => (
+              <span key={tag} className="tag">
+                {tag}
+              </span>
+            ))}
+          </div>
+
+          <p className="flex items-center gap-4 meta mb-5">
+            <span className="inline-flex items-center gap-1.5">
+              <Calendar size={11} aria-hidden="true" />
+              {project.date}
+            </span>
+          </p>
+
+          <ProjectLinks liveUrl={project.liveUrl} codeUrl={project.codeUrl} />
         </div>
-
-        <p className="flex items-center gap-4 meta mb-5">
-          <span className="inline-flex items-center gap-1.5">
-            <Calendar size={11} aria-hidden="true" />
-            {project.date}
-          </span>
-        </p>
-
-        <ProjectLinks liveUrl={project.liveUrl} codeUrl={project.codeUrl} />
-      </div>
+      </ThreeDCard>
     </article>
   </Reveal>
 );

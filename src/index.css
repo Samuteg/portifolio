@@ -429,3 +429,197 @@ a {
     }
   }
 }
+
+/* ===== Portfólio v2: ReactBits subsystem ===== */
+:root {
+  --glow-strength: 0.06;
+  --tilt-max: 6deg;
+  --orbit-radius: clamp(180px, 22vw, 320px);
+  --orbit-duration: 20s;
+  --trail-duration: 0.25s;
+}
+
+/* Skeleton */
+.skeleton {
+  background: linear-gradient(90deg, var(--surface-1) 0%, var(--surface-2) 50%, var(--surface-1) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Orbit images */
+.orbit-container {
+  position: relative;
+  width: var(--orbit-radius);
+  height: var(--orbit-radius);
+  margin: 0 auto;
+  animation: orbit var(--orbit-duration) linear infinite var(--orbit-paused, running);
+}
+
+.orbit-center {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 1px;
+  height: 1px;
+}
+
+.orbit-item {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  transform: translate(-50%, -50%) rotate(var(--orbit-item-start, 0deg)) translateY(calc(-1 * var(--orbit-radius)));
+  animation: orbit-item-anti var(--orbit-duration) linear infinite var(--orbit-paused, running);
+}
+
+.orbit-img {
+  width: clamp(64px, 9vw, 96px);
+  height: clamp(64px, 9vw, 96px);
+  border-radius: 14px;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  background: var(--surface-1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.orbit-item:hover .orbit-img,
+.orbit-item:focus-within .orbit-img {
+  transform: scale(1.08);
+  box-shadow: 0 0 0 2px var(--accent), 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+@keyframes orbit {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes orbit-item-anti {
+  to { transform: translate(-50%, -50%) rotate(var(--orbit-item-start, 0deg)) translateY(calc(-1 * var(--orbit-radius))) rotate(-360deg); }
+}
+
+/* Glow cursor */
+.glow-cursor-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+}
+
+.glow-dot {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.glow-ring {
+  position: fixed;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(252, 163, 17, var(--glow-strength)) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+/* 3D tilt card */
+.tilt-card {
+  position: relative;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 180ms ease-out;
+}
+
+.tilt-glare {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+/* Page transition modes */
+.page-transition {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.page-transition--trail {
+  animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.page-transition--crossfade {
+  animation: fadeIn 0.4s ease both;
+}
+
+.page-transition--slide {
+  animation: slideIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Link underline trail */
+a.link-trail {
+  position: relative;
+  text-decoration: none;
+}
+
+a.link-trail::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  height: 1px;
+  width: 0;
+  background: var(--accent);
+  transition: width var(--trail-duration) cubic-bezier(0.16, 1, 0.3, 1);
+  transform-origin: left;
+}
+
+a.link-trail:hover::after,
+a.link-trail:focus-visible::after {
+  width: 100%;
+}
+
+/* Section transition */
+.section-transition__skeleton {
+  position: absolute;
+  inset: 0;
+}
+
+.section-transition__content {
+  position: relative;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton,
+  .orbit-container,
+  .orbit-item,
+  .glow-dot,
+  .glow-ring,
+  .page-transition,
+  .tilt-card,
+  .link-trail::after {
+    animation: none !important;
+    transition: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}

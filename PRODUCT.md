@@ -65,6 +65,13 @@ Backend range: Java/Spring alongside Node.js and Go, covering both enterprise an
 4. **The shortest path is a conversation.** WhatsApp stays the obvious, low-friction next step wherever a visitor is ready.
 5. **Writing is proof, not marketing.** Dev logs stay first-person records of building and learning.
 
+## Accessibility & Inclusion
+
+- WCAG AA is the working floor: body text at least 4.5:1, interactive targets at least 44×44px, visible keyboard focus, one `h1`, and no skipped heading levels.
+- `prefers-reduced-motion` and `prefers-contrast` are honored globally.
+- A skip link, a focus trap in the quote modal, and focus return after closing it are existing commitments.
+- The document is declared `pt-BR`; no localized alternative exists today.
+
 ## Open Decisions
 
 - English version: planned, but routes, content coverage, and whether dev logs are translated are undecided.

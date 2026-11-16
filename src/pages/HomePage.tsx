@@ -1,10 +1,9 @@
 import { useState, useEffect, useRef } from "react";
-import { ArrowRight, Github, X, Send, ArrowUpRight } from "lucide-react";
+import { ArrowRight, Github, X, Send } from "lucide-react";
 import { LinkedinIcon, XIcon, InstagramIcon } from "../icons/SocialIcons";
 import PageTransition from "../components/PageTransition";
 import Reveal from "../components/Reveal";
-import SectionHeader from "../components/SectionHeader";
-import { formatLogDate, logPosts } from "../content/logs";
+import OrbitImages from "../components/OrbitImages";
 import profile from "../assets/profile.webp";
 
 const socials = [
@@ -142,20 +141,17 @@ const HomePage = () => {
             </Reveal>
 
             <Reveal variant="scale" className="max-w-md w-full justify-self-center lg:justify-self-end">
-              <figure className="border border-line rounded-xl overflow-hidden bg-card">
-                <div className="aspect-[4/5] overflow-hidden">
-                  <img
-                    src={profile}
-                    alt="Samuel — Desenvolvedor Full-Stack"
-                    loading="lazy"
-                    className="w-full h-full object-cover transition-transform duration-500 ease-out hover:scale-[1.03]"
-                  />
-                </div>
-                <figcaption className="flex items-center justify-between border-t border-line px-4 py-2.5">
-                  <span className="meta">$ exp — Desde 2023</span>
-                  <span className="meta text-accent-text">@samuteg10</span>
-                </figcaption>
-              </figure>
+              <OrbitImages
+                images={[
+                  { src: profile, alt: "Samuel", angle: 0 },
+                  { src: "/log-images/primeiro-post.webp", alt: "Primeiro post", angle: 72 },
+                  { src: "/log-images/por-que-migrei-meu-blog-para-keystatic-em-vez-de-apenas-usar-markdown.webp", alt: "Keystatic", angle: 144 },
+                  { src: "/log-images/task-nest-a-jornada-de-construir-um-full-stack-real.webp", alt: "Full Stack", angle: 216 },
+                  { src: "/log-images/structs-em-go-organizando-dados-de-forma-clara.webp", alt: "Go", angle: 288 },
+                ]}
+                radius="clamp(170px, 20vw, 260px)"
+                duration={20}
+              />
             </Reveal>
           </div>
 
@@ -174,57 +170,6 @@ const HomePage = () => {
                 <span className="meta">{label}</span>
                 <span className="text-[0.8rem] font-medium text-ink">{value}</span>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="page-section border-t border-line">
-        <div className="frame border-x border-line">
-          <SectionHeader
-            eyebrow="registros"
-            title="Dev Logs"
-            description="Artigos e registros sobre o que estou construindo e aprendendo."
-            action={
-              <a
-                href="/devlogs"
-                className="group inline-flex items-center gap-1.5 font-mono text-[0.65rem] uppercase tracking-[0.08em] text-ink-mute hover:text-accent-text transition-colors"
-              >
-                ver todos ({logPosts.length})
-                <ArrowUpRight
-                  size={13}
-                  aria-hidden="true"
-                  className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                />
-              </a>
-            }
-          />
-
-          <div className="grid grid-cols-1 md:grid-cols-2 border-b border-line">
-            {logPosts.slice(0, 4).map((post, i) => (
-              <a
-                key={post.slug}
-                href={`/log/${post.slug}`}
-                className={`group flex flex-col px-4 sm:px-6 py-6 hover:bg-wash transition-colors ${
-                  i > 0 ? "border-t md:border-t-0" : ""
-                } ${i === 2 ? "md:border-l border-line" : ""}`}
-              >
-                {post.date && <p className="meta mb-2.5">{formatLogDate(post.date)}</p>}
-                <h3 className="section-title mb-2 group-hover:text-accent-text transition-colors">
-                  {post.title}
-                </h3>
-                <p className="text-ink-soft text-sm leading-relaxed line-clamp-2 mb-4">
-                  {post.description}
-                </p>
-                <span className="mt-auto inline-flex items-center gap-1.5 font-mono text-[0.65rem] uppercase tracking-[0.08em] text-ink-mute group-hover:text-accent-text transition-colors">
-                  ler artigo
-                  <ArrowUpRight
-                    size={12}
-                    aria-hidden="true"
-                    className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                  />
-                </span>
-              </a>
             ))}
           </div>
         </div>

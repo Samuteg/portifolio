@@ -1,6 +1,7 @@
 import { lazy, Suspense } from "react";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+import Skeleton from "./components/Skeleton";
 
 const HomePage = lazy(() => import("./pages/HomePage"));
 const ServicesPage = lazy(() => import("./pages/ServicesPage"));
@@ -12,8 +13,10 @@ const ContactPage = lazy(() => import("./pages/ContactPage"));
 const LogPostPage = lazy(() => import("./pages/LogPostPage"));
 
 const PageLoader = () => (
-  <div className="page-section min-h-screen flex items-center justify-center">
-    <div className="w-7 h-7 border-2 border-accent border-t-transparent rounded-full animate-spin" />
+  <div className="page-section min-h-screen flex flex-col items-center justify-center gap-6 px-4 sm:px-6">
+    <Skeleton className="w-12 h-12 rounded-full" />
+    <div className="w-48 h-3 rounded-full" />
+    <div className="w-32 h-3 rounded-full" />
   </div>
 );
 

@@ -105,7 +105,7 @@ const HomePage = () => {
               </p>
 
               <h1 aria-label="Olá, eu sou Samuel" className="max-w-3xl text-[clamp(3.35rem,8vw,6.4rem)] font-semibold leading-[0.99] tracking-[-0.075em] text-ink">
-                Olá, eu sou
+                Olá, eu sou{" "}
                 <span className="mt-1 block">Samuel<span className="text-accent-text">.</span></span>
               </h1>
 

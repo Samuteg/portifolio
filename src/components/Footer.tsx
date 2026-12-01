@@ -6,15 +6,15 @@ const Footer = () => {
 
   return (
     <footer className="relative z-10 frame border-b border-line">
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-5 px-4 sm:px-6 py-5">
+      <div className="flex flex-col items-center justify-between gap-5 px-4 py-6 sm:flex-row sm:px-6">
         <div className="flex items-center gap-3">
           <span
             aria-hidden="true"
-            className="w-7 h-7 rounded-md bg-accent flex items-center justify-center text-accent-ink font-bold text-xs"
+            className="flex h-8 w-8 items-center justify-center rounded-xl border border-accent/35 bg-accent-wash text-xs font-bold text-accent-text"
           >
             S
           </span>
-          <span className="font-mono text-[0.65rem] uppercase tracking-[0.08em] text-ink-mute">
+          <span className="text-xs font-medium text-ink-mute">
             © {currentYear} Samuel. Todos os direitos reservados.
           </span>
         </div>
@@ -32,9 +32,9 @@ const Footer = () => {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={label}
-              className="w-9 h-9 rounded-full flex items-center justify-center text-ink-mute border border-line hover:text-ink hover:border-line-strong hover:-translate-y-0.5 transition-all duration-300"
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-card text-ink-mute transition-all duration-200 hover:-translate-y-1 hover:border-accent/45 hover:text-accent-text"
             >
-              <Icon size={15} />
+              <Icon size={16} aria-hidden="true" />
             </a>
           ))}
         </div>

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { ArrowUpRight } from "lucide-react";
 import { useInView } from "../hooks/useInView";
 
 type SectionHeaderProps = {
@@ -14,15 +15,26 @@ const SectionHeader = ({ eyebrow, title, description, action }: SectionHeaderPro
   return (
     <div
       ref={ref}
-      className={`transition-all duration-700 ${
-        inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3"
-      }`}
+      className={\`transition-all duration-700 \${
+        inView ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
+      }\`}
     >
-      <header className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-line px-4 sm:px-6 py-3.5">
-        <h2 className="section-title leading-none">{title}</h2>
-        {action ?? (eyebrow ? <p className="eyebrow">~/ {eyebrow}</p> : null)}
+      <header className="flex flex-wrap items-center justify-between gap-4 border-b border-line px-4 py-5 sm:px-6">
+        <div className="flex items-center gap-3">
+          <span aria-hidden="true" className="h-7 w-1 rounded-full bg-accent" />
+          <h2 className="section-title">{title}</h2>
+        </div>
+        {action ?? (
+          eyebrow ? (
+            <p className="eyebrow inline-flex items-center gap-1.5">
+              <span aria-hidden="true">~/</span>
+              {eyebrow}
+              <ArrowUpRight size={11} aria-hidden="true" />
+            </p>
+          ) : null
+        )}
       </header>
-      <div className="border-b border-line px-4 sm:px-6 py-3.5">
+      <div className="border-b border-line px-4 py-4 sm:px-6">
         <p className="page-subtitle">{description}</p>
       </div>
     </div>

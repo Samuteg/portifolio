@@ -73,7 +73,7 @@ const HomePage = () => {
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
-    const text = \`Olá, Samuel! Meu nome é \${formData.name} (\${formData.email}).\\n\\nMensagem: \${formData.message}\`;
+    const text = \`Olá, Samuel! Meu nome é \${formData.name} (\${formData.email}).\n\nMensagem: \${formData.message}\`;
     track("submit_contact_form");
     window.open(
       \`https://wa.me/\${WHATSAPP_NUMBER}?text=\${encodeURIComponent(text)}\`,

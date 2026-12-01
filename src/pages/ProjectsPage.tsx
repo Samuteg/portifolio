@@ -103,7 +103,7 @@ const ProjectLinks = ({ liveUrl, codeUrl }: { liveUrl?: string; codeUrl?: string
 const FeaturedCard = ({ project, index }: { project: (typeof projects)[number]; index: number }) => (
   <Reveal delay={index}>
     <article className="grid grid-cols-1 md:grid-cols-[1.05fr_1fr]">
-      <div className="relative overflow-hidden border-b md:border-b-0 md:border-r border-line bg-card2 min-h-56 md:min-h-full group">
+      <div className="project-featured-media relative aspect-[16/10] min-h-0 overflow-hidden border-b border-line bg-card2 group md:aspect-auto md:min-h-full md:border-b-0 md:border-r">
         <img
           src={project.image}
           alt={`Preview do projeto ${project.title}`}

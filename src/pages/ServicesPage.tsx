@@ -73,7 +73,7 @@ const ServicesPage = () => {
                   <p className="text-ink-soft text-sm leading-relaxed mb-4">
                     {service.description}
                   </p>
-                  <div className="flex items-center justify-between gap-3">
+                  <div className="service-actions flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-between">
                     <div className="flex flex-wrap gap-1.5">
                       {service.tags.map((tag) => (
                         <span key={tag} className="tag">
@@ -85,7 +85,7 @@ const ServicesPage = () => {
                       href="https://www.99freelas.com.br/user/Samuteg10"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="btn-quiet shrink-0 text-xs"
+                      className="service-cta btn-quiet w-full justify-center text-xs sm:w-auto"
                     >
                       {service.cta}
                     </a>

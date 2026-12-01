@@ -21,9 +21,9 @@ export default function ThreeDCard({
   glare = true,
 }: ThreeDCardProps) {
   const reduced =
-    typeof window !== "undefined"
-      ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
-      : false;
+    typeof window !== "undefined" &&
+    (window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      window.matchMedia("(hover: none), (pointer: coarse)").matches);
   const [hover, setHover] = useState(false);
   const [rot, setRot] = useState({ x: 0, y: 0 });
   const [glarePos, setGlarePos] = useState({ x: 50, y: 50 });
@@ -80,7 +80,7 @@ export default function ThreeDCard({
         <div
           className="tilt-glare"
           style={{
-            background: `radial-gradient(circle at ${glarePos.x}% ${glarePos.y}%, rgba(252,163,17,0.18), transparent 55%)`,
+            background: `radial-gradient(circle at ${glarePos.x}% ${glarePos.y}%, rgba(183,75,75,0.18), transparent 55%)`,
           }}
         />
       )}

@@ -20,7 +20,7 @@ async function renderPng(sourceName, outputName, width, height) {
 }
 
 await Promise.all([
-  renderPng("og-image.svg", "og-card.png", 1200, 630),
+  renderPng("og-image.svg", "og-card-v2.png", 1200, 630),
   renderPng("favicon.svg", "favicon-32.png", 32, 32),
   renderPng("favicon.svg", "apple-touch-icon.png", 180, 180),
 ]);

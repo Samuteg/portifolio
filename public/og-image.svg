@@ -1,29 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" fill="#0a0a0a"/>
-  <!-- top accent rule -->
-  <rect y="0" width="1200" height="3" fill="#FCA311"/>
-  <!-- subtle grid -->
-  <g stroke="rgba(252,163,17,0.06)" stroke-width="1">
-    <line x1="0" y1="120" x2="1200" y2="120"/>
-    <line x1="0" y1="315" x2="1200" y2="315"/>
-    <line x1="0" y1="510" x2="1200" y2="510"/>
-    <line x1="240" y1="0" x2="240" y2="630"/>
-    <line x1="480" y1="0" x2="480" y2="630"/>
-    <line x1="720" y1="0" x2="720" y2="630"/>
-    <line x1="960" y1="0" x2="960" y2="630"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Samuel — Desenvolvedor Full-Stack</title>
+  <desc id="desc">Portfólio de Samuel, desenvolvedor full-stack especializado em interfaces, sistemas e ferramentas.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#09090b"/>
+      <stop offset="1" stop-color="#151013"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop offset="0" stop-color="#b74b4b" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#b74b4b" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="1040" cy="100" r="430" fill="url(#glow)"/>
+  <g stroke="#fff" stroke-opacity=".055" stroke-width="1">
+    <path d="M0 90H1200M0 180H1200M0 270H1200M0 360H1200M0 450H1200M0 540H1200"/>
+    <path d="M90 0V630M180 0V630M270 0V630M360 0V630M450 0V630M540 0V630M630 0V630M720 0V630M810 0V630M900 0V630M990 0V630M1080 0V630M1170 0V630"/>
   </g>
-  <!-- large watermark monogram -->
-  <text x="940" y="470" font-family="DM Mono, ui-monospace, monospace" font-size="420" font-weight="500" fill="rgba(252,163,17,0.05)" text-anchor="middle" style="letter-spacing:-0.04em">S</text>
-  <!-- prompt -->
-  <g font-family="DM Mono, ui-monospace, monospace" font-size="22" letter-spacing="0.14em">
-    <text x="80" y="130" fill="#FCA311">~/full-stack</text>
-    <text x="80" y="160" fill="rgba(255,255,255,0.38)">react · java · go · automação</text>
+  <rect x="80" y="84" width="68" height="5" rx="2.5" fill="#b74b4b"/>
+  <text x="80" y="137" fill="#d87979" font-family="monospace" font-size="20" letter-spacing="3">~/FULL-STACK DEVELOPER</text>
+  <text x="76" y="285" fill="#f4f4f5" font-family="Poppins,Arial,sans-serif" font-size="108" font-weight="700" letter-spacing="-5">Samuel</text>
+  <rect x="84" y="315" width="105" height="7" rx="3.5" fill="#b74b4b"/>
+  <text x="84" y="386" fill="#f4f4f5" font-family="Poppins,Arial,sans-serif" font-size="29" font-weight="600">Desenvolvedor Full-Stack</text>
+  <text x="84" y="433" fill="#b4b4bd" font-family="Poppins,Arial,sans-serif" font-size="21">Interfaces, sistemas e ferramentas</text>
+  <text x="84" y="465" fill="#b4b4bd" font-family="Poppins,Arial,sans-serif" font-size="21">que resolvem problemas reais.</text>
+  <g font-family="monospace" font-size="15" letter-spacing="1">
+    <rect x="84" y="510" width="91" height="39" rx="19.5" fill="#fff" fill-opacity=".045" stroke="#fff" stroke-opacity=".13"/><text x="105" y="535" fill="#e4e4e7">REACT</text>
+    <rect x="187" y="510" width="151" height="39" rx="19.5" fill="#fff" fill-opacity=".045" stroke="#fff" stroke-opacity=".13"/><text x="205" y="535" fill="#e4e4e7">TYPESCRIPT</text>
+    <rect x="350" y="510" width="79" height="39" rx="19.5" fill="#fff" fill-opacity=".045" stroke="#fff" stroke-opacity=".13"/><text x="370" y="535" fill="#e4e4e7">JAVA</text>
+    <rect x="441" y="510" width="57" height="39" rx="19.5" fill="#fff" fill-opacity=".045" stroke="#fff" stroke-opacity=".13"/><text x="463" y="535" fill="#e4e4e7">GO</text>
+    <rect x="510" y="510" width="112" height="39" rx="19.5" fill="#fff" fill-opacity=".045" stroke="#fff" stroke-opacity=".13"/><text x="528" y="535" fill="#e4e4e7">NODE.JS</text>
   </g>
-  <!-- name -->
-  <text x="80" y="360" font-family="Playfair Display, Georgia, serif" font-size="96" font-weight="500" fill="#f0ece8" style="letter-spacing:-0.02em">Samuel</text>
-  <!-- role -->
-  <text x="80" y="432" font-family="DM Mono, ui-monospace, monospace" font-size="26" letter-spacing="0.16em" fill="#FCA311">DESENVOLVEDOR FULL-STACK</text>
-  <!-- bottom bar -->
-  <rect x="80" y="500" width="84" height="2" fill="#FCA311"/>
-  <text x="176" y="507" font-family="DM Mono, ui-monospace, monospace" font-size="16" letter-spacing="0.12em" fill="rgba(255,255,255,0.4)">samuteg.vercel.app</text>
+  <rect x="802" y="80" width="320" height="470" rx="32" fill="#111114" stroke="#fff" stroke-opacity=".13"/>
+  <rect x="831" y="109" width="262" height="412" rx="24" fill="#b74b4b" fill-opacity=".08" stroke="#b74b4b" stroke-opacity=".42"/>
+  <text x="855" y="433" fill="#b74b4b" fill-opacity=".28" stroke="#d87979" stroke-opacity=".6" stroke-width="1" font-family="Poppins,Arial,sans-serif" font-weight="700" font-size="360">S</text>
+  <rect x="855" y="462" width="200" height="4" rx="2" fill="#b74b4b"/>
+  <text x="855" y="497" fill="#b4b4bd" font-family="monospace" font-size="16">samuteg.vercel.app</text>
 </svg>

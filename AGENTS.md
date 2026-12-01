@@ -43,6 +43,10 @@ pnpm test
 - Slug = filename. The loader is `src/content/logs.ts`.
 - Blog code blocks use the `.blog-pre` and `.hljs-*` styles in `src/index.css`.
 
+## Static social image
+
+- `public/og-image.svg` is the editable source. The `prebuild` script renders `public/og-image.png` at 1200×630 through `sharp`; keep the Open Graph, Twitter, and Person schema image URLs pointed at the PNG.
+
 ## Testing
 
 Vitest + Testing Library + jsdom. Setup file: `src/test/setup.ts`; Vite config contains the Vitest configuration.

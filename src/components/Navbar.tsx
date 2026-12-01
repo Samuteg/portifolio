@@ -120,11 +120,11 @@ const Navbar = ({ pathPrefix = "" }: NavbarProps) => {
       </div>
 
       <div
-        className={`overflow-hidden transition-all duration-300 lg:hidden ${
-          mobileOpen ? "visible max-h-[28rem] opacity-100" : "invisible max-h-0 opacity-0"
+        className={`mobile-nav-container overflow-hidden transition-all duration-300 lg:hidden ${
+          mobileOpen ? "visible opacity-100" : "invisible max-h-0 opacity-0"
         }`}
       >
-        <nav id="mobile-nav" className="sheet-glass flex flex-col px-4 py-3" aria-label="Navegação móvel">
+        <nav id="mobile-nav" className="mobile-nav-panel sheet-glass flex flex-col overflow-y-auto overscroll-contain px-4 py-3" aria-label="Navegação móvel">
           {navLinks.map(({ id, label }) => (
             <a
               key={id}

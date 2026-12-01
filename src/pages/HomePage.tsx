@@ -91,7 +91,7 @@ const HomePage = () => {
         <div className="frame border-b border-line">
           <div className="flex items-center justify-between gap-4 border-b border-line px-4 sm:px-6 py-3">
             <p className="eyebrow">~/portfolio</p>
-            <p className="inline-flex items-center gap-2 rounded-full border border-line bg-wash px-3 py-1.5 font-mono text-[0.6rem] uppercase tracking-[0.07em] text-ink-soft">
+            <p className="hero-status-badge inline-flex items-center gap-2 rounded-full border border-line bg-wash px-3 py-1.5 font-mono text-[0.6rem] uppercase tracking-[0.07em] text-ink-soft">
               <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-success shadow-[0_0_10px_rgba(131,201,149,0.65)]" />
               Disponível para projetos
             </p>
@@ -104,7 +104,7 @@ const HomePage = () => {
                 Desenvolvedor Full-Stack
               </p>
 
-              <h1 aria-label="Olá, eu sou Samuel" className="max-w-3xl text-[clamp(3.35rem,8vw,6.4rem)] font-semibold leading-[0.99] tracking-[-0.075em] text-ink">
+              <h1 aria-label="Olá, eu sou Samuel" className="hero-title max-w-3xl text-[clamp(3.35rem,8vw,6.4rem)] font-semibold leading-[0.99] tracking-[-0.075em] text-ink">
                 Olá, eu sou{" "}
                 <span className="mt-1 block">Samuel<span className="text-accent-text">.</span></span>
               </h1>
@@ -120,7 +120,7 @@ const HomePage = () => {
                 para construir produtos completos, da ideia ao deploy.
               </p>
 
-              <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <div className="hero-actions mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
                 <button
                   type="button"
                   ref={hireButtonRef}
@@ -137,7 +137,7 @@ const HomePage = () => {
                 </a>
               </div>
 
-              <div className="mt-9 flex items-center gap-2.5">
+              <div className="hero-socials mt-9 flex items-center gap-2.5">
                 {socials.map(({ icon: Icon, href, label }) => (
                   <a
                     key={href}
@@ -229,7 +229,7 @@ const HomePage = () => {
 
       {isModalOpen && (
         <div
-          className="fixed inset-0 z-[60] flex items-center justify-center bg-scrim p-4 backdrop-blur-sm animate-fade-in"
+          className="contact-modal-backdrop fixed inset-0 z-[60] flex items-start justify-center overflow-y-auto bg-scrim px-4 py-4 backdrop-blur-sm animate-fade-in sm:items-center"
           onClick={() => setIsModalOpen(false)}
         >
           <div
@@ -239,7 +239,7 @@ const HomePage = () => {
             aria-describedby="hire-modal-hint"
             ref={dialogRef}
             onClick={(event) => event.stopPropagation()}
-            className="relative w-full max-w-lg rounded-2xl border border-line-strong bg-card p-6 shadow-soft animate-scale-in sm:p-8"
+            className="contact-modal-panel relative my-auto max-h-[calc(100dvh-2rem)] w-full max-w-lg overflow-y-auto overscroll-contain rounded-2xl border border-line-strong bg-card p-5 shadow-soft animate-scale-in sm:p-8"
           >
             <button
               type="button"

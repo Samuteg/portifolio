@@ -80,7 +80,7 @@ export default function ThreeDCard({
         <div
           className="tilt-glare"
           style={{
-            background: `radial-gradient(circle at ${glarePos.x}% ${glarePos.y}%, rgba(252,163,17,0.18), transparent 55%)`,
+            background: `radial-gradient(circle at ${glarePos.x}% ${glarePos.y}%, rgba(183,75,75,0.18), transparent 55%)`,
           }}
         />
       )}

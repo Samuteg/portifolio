@@ -45,7 +45,7 @@ pnpm test
 
 ## Static social image
 
-- `public/og-image.svg` is the editable source. The `prebuild` script renders `public/og-image.png` at 1200×630 through `sharp`; keep the Open Graph, Twitter, and Person schema image URLs pointed at the PNG.
+- `public/og-image.svg` is the editable 1200×630 share-card source. `prebuild` renders `og-card.png`, `favicon-32.png`, and `apple-touch-icon.png` through `sharp`; keep Open Graph, Twitter, and Person schema image URLs pointed at `og-card.png`. `public/favicon.svg` is the source mark; keep it aligned with the dark/red brand.
 
 ## Testing
 

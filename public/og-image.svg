@@ -1,39 +1,87 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
   <title id="title">Samuel — Desenvolvedor Full-Stack</title>
-  <desc id="desc">Portfólio de Samuel, desenvolvedor full-stack especializado em interfaces, sistemas e ferramentas.</desc>
+  <desc id="desc">Portfólio de Samuel: desenvolvimento de aplicações, sistemas e experiências digitais com React, TypeScript, Java, Go e Node.js.</desc>
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#09090b"/>
-      <stop offset="1" stop-color="#151013"/>
+      <stop offset=".58" stop-color="#101013"/>
+      <stop offset="1" stop-color="#1a1012"/>
     </linearGradient>
-    <radialGradient id="glow">
-      <stop offset="0" stop-color="#b74b4b" stop-opacity=".22"/>
+    <radialGradient id="redGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#b74b4b" stop-opacity=".28"/>
       <stop offset="1" stop-color="#b74b4b" stop-opacity="0"/>
     </radialGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b1b20"/>
+      <stop offset="1" stop-color="#111114"/>
+    </linearGradient>
+    <linearGradient id="accentLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#b74b4b"/>
+      <stop offset="1" stop-color="#d87979" stop-opacity=".15"/>
+    </linearGradient>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M44 0H0V44" fill="none" stroke="#fff" stroke-opacity=".035" stroke-width="1"/>
+    </pattern>
+    <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
   </defs>
-  <rect width="1200" height="630" fill="url(#bg)"/>
-  <circle cx="1040" cy="100" r="430" fill="url(#glow)"/>
-  <g stroke="#fff" stroke-opacity=".055" stroke-width="1">
-    <path d="M0 90H1200M0 180H1200M0 270H1200M0 360H1200M0 450H1200M0 540H1200"/>
-    <path d="M90 0V630M180 0V630M270 0V630M360 0V630M450 0V630M540 0V630M630 0V630M720 0V630M810 0V630M900 0V630M990 0V630M1080 0V630M1170 0V630"/>
+
+  <rect width="1200" height="630" fill="url(#background)"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <ellipse cx="1050" cy="200" rx="360" ry="330" fill="url(#redGlow)"/>
+  <ellipse cx="90" cy="630" rx="330" ry="190" fill="#b74b4b" opacity=".08" filter="url(#softShadow)"/>
+
+  <g transform="translate(76 62)">
+    <rect width="48" height="48" rx="14" fill="#b74b4b"/>
+    <path d="M29.5 13.5c-1.7-2-4.2-3-7.4-3-6.1 0-9.9 3.2-9.9 8.1 0 4.4 2.7 6.6 8.5 7.9l4 .9c3.1.7 4.4 1.8 4.4 3.7 0 2.2-2.1 3.6-5.6 3.6-3.8 0-6.2-1.6-6.8-4.6H10c.6 6 5.2 9.5 13.2 9.5 7.5 0 12-3.5 12-9.1 0-4.6-2.6-7-8.7-8.4l-3.7-.8c-3.1-.7-4.4-1.7-4.4-3.4 0-2 1.9-3.3 5-3.3 3 0 5.1 1.3 5.8 3.7h7.2c-.3-1.8-.9-3.4-1.9-4.8z" fill="#fff"/>
+    <text x="64" y="20" fill="#f4f4f5" font-family="Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="2.5">SAMUTEG</text>
+    <text x="64" y="40" fill="#777781" font-family="monospace" font-size="10" letter-spacing="2">PORTFÓLIO • 2026</text>
   </g>
-  <rect x="80" y="84" width="68" height="5" rx="2.5" fill="#b74b4b"/>
-  <text x="80" y="137" fill="#d87979" font-family="monospace" font-size="20" letter-spacing="3">~/FULL-STACK DEVELOPER</text>
-  <text x="76" y="285" fill="#f4f4f5" font-family="Poppins,Arial,sans-serif" font-size="108" font-weight="700" letter-spacing="-5">Samuel</text>
-  <rect x="84" y="315" width="105" height="7" rx="3.5" fill="#b74b4b"/>
-  <text x="84" y="386" fill="#f4f4f5" font-family="Poppins,Arial,sans-serif" font-size="29" font-weight="600">Desenvolvedor Full-Stack</text>
-  <text x="84" y="433" fill="#b4b4bd" font-family="Poppins,Arial,sans-serif" font-size="21">Interfaces, sistemas e ferramentas</text>
-  <text x="84" y="465" fill="#b4b4bd" font-family="Poppins,Arial,sans-serif" font-size="21">que resolvem problemas reais.</text>
-  <g font-family="monospace" font-size="15" letter-spacing="1">
-    <rect x="84" y="510" width="91" height="39" rx="19.5" fill="#fff" fill-opacity=".045" stroke="#fff" stroke-opacity=".13"/><text x="105" y="535" fill="#e4e4e7">REACT</text>
-    <rect x="187" y="510" width="151" height="39" rx="19.5" fill="#fff" fill-opacity=".045" stroke="#fff" stroke-opacity=".13"/><text x="205" y="535" fill="#e4e4e7">TYPESCRIPT</text>
-    <rect x="350" y="510" width="79" height="39" rx="19.5" fill="#fff" fill-opacity=".045" stroke="#fff" stroke-opacity=".13"/><text x="370" y="535" fill="#e4e4e7">JAVA</text>
-    <rect x="441" y="510" width="57" height="39" rx="19.5" fill="#fff" fill-opacity=".045" stroke="#fff" stroke-opacity=".13"/><text x="463" y="535" fill="#e4e4e7">GO</text>
-    <rect x="510" y="510" width="112" height="39" rx="19.5" fill="#fff" fill-opacity=".045" stroke="#fff" stroke-opacity=".13"/><text x="528" y="535" fill="#e4e4e7">NODE.JS</text>
+
+  <g transform="translate(78 198)">
+    <text x="0" y="0" fill="#d87979" font-family="monospace" font-size="15" letter-spacing="3.2">DESENVOLVEDOR FULL-STACK</text>
+    <text x="-3" y="112" fill="#f4f4f5" font-family="Arial, Helvetica, sans-serif" font-size="100" font-weight="700" letter-spacing="-5">Samuel<tspan fill="#d87979">.</tspan></text>
+    <rect x="2" y="139" width="94" height="5" rx="2.5" fill="#b74b4b"/>
+    <text x="0" y="193" fill="#f4f4f5" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="600">Transformo ideias em produtos digitais.</text>
+    <text x="0" y="232" fill="#a1a1aa" font-family="Arial, Helvetica, sans-serif" font-size="19">Aplicações, sistemas e ferramentas com foco em</text>
+    <text x="0" y="261" fill="#a1a1aa" font-family="Arial, Helvetica, sans-serif" font-size="19">performance, experiência e soluções reais.</text>
   </g>
-  <rect x="802" y="80" width="320" height="470" rx="32" fill="#111114" stroke="#fff" stroke-opacity=".13"/>
-  <rect x="831" y="109" width="262" height="412" rx="24" fill="#b74b4b" fill-opacity=".08" stroke="#b74b4b" stroke-opacity=".42"/>
-  <text x="855" y="433" fill="#b74b4b" fill-opacity=".28" stroke="#d87979" stroke-opacity=".6" stroke-width="1" font-family="Poppins,Arial,sans-serif" font-weight="700" font-size="360">S</text>
-  <rect x="855" y="462" width="200" height="4" rx="2" fill="#b74b4b"/>
-  <text x="855" y="497" fill="#b4b4bd" font-family="monospace" font-size="16">samuteg.vercel.app</text>
+
+  <g transform="translate(78 520)" font-family="monospace" font-size="13" font-weight="600" letter-spacing=".8">
+    <g><rect width="94" height="38" rx="19" fill="#fff" fill-opacity=".055" stroke="#fff" stroke-opacity=".12"/><text x="47" y="24" fill="#61dafb" text-anchor="middle">REACT</text></g>
+    <g transform="translate(106 0)"><rect width="132" height="38" rx="19" fill="#fff" fill-opacity=".055" stroke="#fff" stroke-opacity=".12"/><text x="66" y="24" fill="#78a9f8" text-anchor="middle">TYPESCRIPT</text></g>
+    <g transform="translate(250 0)"><rect width="82" height="38" rx="19" fill="#fff" fill-opacity=".055" stroke="#fff" stroke-opacity=".12"/><text x="41" y="24" fill="#e76f00" text-anchor="middle">JAVA</text></g>
+    <g transform="translate(344 0)"><rect width="64" height="38" rx="19" fill="#fff" fill-opacity=".055" stroke="#fff" stroke-opacity=".12"/><text x="32" y="24" fill="#00add8" text-anchor="middle">GO</text></g>
+    <g transform="translate(420 0)"><rect width="106" height="38" rx="19" fill="#fff" fill-opacity=".055" stroke="#fff" stroke-opacity=".12"/><text x="53" y="24" fill="#7fbd72" text-anchor="middle">NODE.JS</text></g>
+  </g>
+
+  <g transform="translate(735 104)">
+    <rect x="12" y="18" width="374" height="428" rx="26" fill="#b74b4b" opacity=".18" filter="url(#softShadow)"/>
+    <rect width="390" height="430" rx="24" fill="url(#panel)" stroke="#fff" stroke-opacity=".14"/>
+    <path d="M0 64H390" stroke="#fff" stroke-opacity=".1"/>
+    <circle cx="28" cy="32" r="5" fill="#d87979"/>
+    <circle cx="48" cy="32" r="5" fill="#777781"/>
+    <circle cx="68" cy="32" r="5" fill="#777781"/>
+    <text x="195" y="37" fill="#777781" font-family="monospace" font-size="11" text-anchor="middle">developer.ts</text>
+
+    <g font-family="monospace" font-size="14">
+      <text x="28" y="112" fill="#777781">01</text><text x="58" y="112" fill="#c792ea">const</text><text x="111" y="112" fill="#f4f4f5"> developer = {</text>
+      <text x="28" y="151" fill="#777781">02</text><text x="58" y="151" fill="#d87979">  name:</text><text x="125" y="151" fill="#a6cf9e"> "Samuel",</text>
+      <text x="28" y="190" fill="#777781">03</text><text x="58" y="190" fill="#d87979">  role:</text><text x="119" y="190" fill="#a6cf9e"> "Full-Stack",</text>
+      <text x="28" y="229" fill="#777781">04</text><text x="58" y="229" fill="#d87979">  builds:</text><text x="135" y="229" fill="#f4f4f5"> [</text>
+      <text x="28" y="268" fill="#777781">05</text><text x="82" y="268" fill="#a6cf9e">"apps", "systems",</text>
+      <text x="28" y="307" fill="#777781">06</text><text x="82" y="307" fill="#a6cf9e">"digital products"</text>
+      <text x="28" y="346" fill="#777781">07</text><text x="58" y="346" fill="#f4f4f5">  ]</text>
+      <text x="28" y="385" fill="#777781">08</text><text x="58" y="385" fill="#f4f4f5">};</text>
+    </g>
+    <rect x="28" y="398" width="334" height="1" fill="#fff" fill-opacity=".1"/>
+    <g transform="translate(28 414)">
+      <circle cx="6" cy="1" r="4" fill="#83c995"/>
+      <text x="20" y="5" fill="#a1a1aa" font-family="monospace" font-size="10" letter-spacing="1">AVAILABLE FOR PROJECTS</text>
+    </g>
+  </g>
+
+  <text x="1120" y="580" fill="#777781" font-family="monospace" font-size="12" text-anchor="end" letter-spacing="1.5">SAMUTEG.VERCEL.APP</text>
+  <rect x="76" y="606" width="1048" height="2" rx="1" fill="url(#accentLine)"/>
 </svg>

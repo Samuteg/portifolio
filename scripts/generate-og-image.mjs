@@ -5,13 +5,22 @@ import sharp from "sharp";
 
 const projectRoot = fileURLToPath(new URL("../", import.meta.url));
 const publicDir = path.join(projectRoot, "public");
-const source = path.join(publicDir, "og-image.svg");
-const destination = path.join(publicDir, "og-image.png");
 
-const svg = await readFile(source);
-await sharp(svg, { density: 144 })
-  .resize(1200, 630, { fit: "fill" })
-  .png({ compressionLevel: 9, palette: true, quality: 90 })
-  .toFile(destination);
+async function renderPng(sourceName, outputName, width, height) {
+  const source = path.join(publicDir, sourceName);
+  const destination = path.join(publicDir, outputName);
+  const svg = await readFile(source);
 
-process.stdout.write(`Generated ${path.relative(projectRoot, destination)} (1200×630)\n`);
+  await sharp(svg, { density: 144 })
+    .resize(width, height, { fit: "contain", background: { r: 9, g: 9, b: 11, alpha: 1 } })
+    .png({ compressionLevel: 9, palette: true, quality: 92 })
+    .toFile(destination);
+
+  process.stdout.write(`Generated public/${outputName} (${width}×${height})`);
+}
+
+await Promise.all([
+  renderPng("og-image.svg", "og-card.png", 1200, 630),
+  renderPng("favicon.svg", "favicon-32.png", 32, 32),
+  renderPng("favicon.svg", "apple-touch-icon.png", 180, 180),
+]);

@@ -57,7 +57,7 @@ const Navbar = ({ pathPrefix = "" }: NavbarProps) => {
       className={`fixed left-0 top-0 z-50 w-full transition-all duration-300 ${
         scrolled || mobileOpen
           ? "nav-glass"
-          : "border-b border-transparent bg-canvas/70 backdrop-blur-md"
+          : "border-b border-transparent bg-canvas backdrop-blur-md"
       }`}
     >
       <div className="frame !border-x-0 px-4 py-3 sm:px-6">
@@ -70,7 +70,7 @@ const Navbar = ({ pathPrefix = "" }: NavbarProps) => {
           >
             <span
               aria-hidden="true"
-              className="flex h-9 w-9 items-center justify-center rounded-xl border border-accent/35 bg-accent-wash text-sm font-bold text-accent-text"
+              className="flex h-9 w-9 items-center justify-center rounded-xl border border-line-strong bg-accent-wash text-sm font-bold text-accent-text"
             >
               S
             </span>
@@ -100,7 +100,7 @@ const Navbar = ({ pathPrefix = "" }: NavbarProps) => {
           <a
             href={`${pathPrefix}#contact`}
             onClick={() => handleNavClick("contact")}
-            className="hidden min-h-[40px] items-center gap-2 rounded-xl border border-accent/35 bg-accent-wash px-4 text-xs font-semibold text-accent-text transition-all duration-200 hover:border-accent hover:bg-accent hover:text-white lg:inline-flex"
+            className="hidden min-h-[40px] items-center gap-2 rounded-xl border border-line-strong bg-accent-wash px-4 text-xs font-semibold text-accent-text transition-all duration-200 hover:border-accent hover:bg-accent hover:text-white lg:inline-flex"
           >
             Vamos conversar
             <ArrowUpRight size={14} aria-hidden="true" />
@@ -112,7 +112,7 @@ const Navbar = ({ pathPrefix = "" }: NavbarProps) => {
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav"
             aria-label={mobileOpen ? "Fechar menu" : "Abrir menu"}
-            className="flex h-11 w-11 items-center justify-center rounded-xl border border-line bg-card text-ink transition-colors hover:border-accent/50 hover:text-accent-text lg:hidden"
+            className="flex h-11 w-11 items-center justify-center rounded-xl border border-line bg-card text-ink transition-colors hover:border-line-strong hover:text-accent-text lg:hidden"
           >
             {mobileOpen ? <X size={19} /> : <Menu size={19} />}
           </button>

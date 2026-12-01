@@ -99,7 +99,7 @@ const HomePage = () => {
 
           <div className="grid grid-cols-1 items-center gap-14 px-4 py-14 sm:px-6 sm:py-16 lg:grid-cols-[1.08fr_0.92fr] lg:gap-12 lg:py-20">
             <Reveal className="hero-copy">
-              <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent-wash px-3 py-1.5 font-mono text-[0.62rem] uppercase tracking-[0.12em] text-accent-text">
+              <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-line-strong bg-accent-wash px-3 py-1.5 font-mono text-[0.62rem] uppercase tracking-[0.12em] text-accent-text">
                 <span className="h-1.5 w-1.5 rounded-full bg-accent" />
                 Desenvolvedor Full-Stack
               </p>
@@ -145,7 +145,7 @@ const HomePage = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={label}
-                    className="flex h-11 w-11 items-center justify-center rounded-xl border border-line bg-card text-ink-mute transition-all duration-200 hover:-translate-y-1 hover:border-accent/50 hover:bg-accent-wash hover:text-accent-text"
+                    className="flex h-11 w-11 items-center justify-center rounded-xl border border-line bg-card text-ink-mute transition-all duration-200 hover:-translate-y-1 hover:border-line-strong hover:bg-accent-wash hover:text-accent-text"
                   >
                     <Icon size={17} aria-hidden="true" />
                   </a>
@@ -181,7 +181,7 @@ const HomePage = () => {
                   </div>
                 </div>
 
-                <div className="absolute -left-4 top-8 hidden items-center gap-3 rounded-2xl border border-line-strong bg-card/95 px-4 py-3 shadow-soft backdrop-blur-md sm:flex">
+                <div className="absolute -left-4 top-8 hidden items-center gap-3 rounded-2xl border border-line-strong bg-card px-4 py-3 shadow-soft backdrop-blur-md sm:flex">
                   <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-accent-wash text-accent-text">
                     <ArrowUpRight size={17} aria-hidden="true" />
                   </span>

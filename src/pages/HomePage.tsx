@@ -73,10 +73,10 @@ const HomePage = () => {
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
-    const text = \`Olá, Samuel! Meu nome é \${formData.name} (\${formData.email}).\n\nMensagem: \${formData.message}\`;
+    const text = `Olá, Samuel! Meu nome é ${formData.name} (${formData.email}).\n\nMensagem: ${formData.message}`;
     track("submit_contact_form");
     window.open(
-      \`https://wa.me/\${WHATSAPP_NUMBER}?text=\${encodeURIComponent(text)}\`,
+      `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`,
       "_blank",
       "noopener,noreferrer"
     );
@@ -202,7 +202,7 @@ const HomePage = () => {
             ].map(({ label, value }, index) => (
               <div
                 key={label}
-                className={\`flex items-center justify-between gap-4 px-4 py-4 sm:px-6 \${index > 0 ? "border-t border-line sm:border-t-0 sm:border-l" : ""}\`}
+                className={`flex items-center justify-between gap-4 px-4 py-4 sm:px-6 ${index > 0 ? "border-t border-line sm:border-t-0 sm:border-l" : ""}`}
               >
                 <span className="meta">{label}</span>
                 <span className="text-sm font-medium text-ink">{value}</span>

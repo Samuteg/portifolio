@@ -15,9 +15,9 @@ const SectionHeader = ({ eyebrow, title, description, action }: SectionHeaderPro
   return (
     <div
       ref={ref}
-      className={\`transition-all duration-700 \${
+      className={`transition-all duration-700 ${
         inView ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
-      }\`}
+      }`}
     >
       <header className="flex flex-wrap items-center justify-between gap-4 border-b border-line px-4 py-5 sm:px-6">
         <div className="flex items-center gap-3">

@@ -4,7 +4,7 @@ Personal portfolio site for Samuel. React 19 + Vite + TypeScript, deployed to Ve
 
 ## Commands
 
-\`\`\`bash
+```bash
 pnpm install
 pnpm dev
 pnpm build
@@ -12,37 +12,37 @@ pnpm preview
 pnpm lint
 pnpm typecheck
 pnpm test
-\`\`\`
+```
 
 ## Verification order
 
-\`pnpm lint && pnpm typecheck && pnpm build\` — all must pass. Existing lint warnings should be reviewed separately from regressions.
+`pnpm lint && pnpm typecheck && pnpm build` — all must pass. Existing lint warnings should be reviewed separately from regressions.
 
 ## Architecture
 
-- **Entry**: \`src/main.tsx\` — renders the app plus Vercel Analytics and Speed Insights.
-- **App**: \`src/App.tsx\` — lazy-loads each section and wraps it with the shared navbar and footer.
+- **Entry**: `src/main.tsx` — renders the app plus Vercel Analytics and Speed Insights.
+- **App**: `src/App.tsx` — lazy-loads each section and wraps it with the shared navbar and footer.
 - **Sections**: Home, Services, Skills, Projects, Dev Logs, Experience, and Contact.
-- **Shared**: \`src/components/\`, \`src/hooks/\`, and \`src/icons/\`.
-- **Assets**: \`src/assets/\` — images and certificate PDFs are imported directly by Vite.
-- **Blog**: Markdown posts live in \`content/logs/*.md\`; images are in \`public/log-images/\`.
+- **Shared**: `src/components/`, `src/hooks/`, and `src/icons/`.
+- **Assets**: `src/assets/` — images and certificate PDFs are imported directly by Vite.
+- **Blog**: Markdown posts live in `content/logs/*.md`; images are in `public/log-images/`.
 
 ## Conventions
 
 - TypeScript strict mode.
-- pnpm is the supported package manager; keep \`pnpm-lock.yaml\` in sync when dependencies change.
+- pnpm is the supported package manager; keep `pnpm-lock.yaml` in sync when dependencies change.
 - Tailwind classes are preferred over inline styles.
-- Accent: \`#b74b4b\`; background: \`#09090b\`; surfaces: \`#111114\` and \`#18181c\`.
+- Accent: `#b74b4b`; background: `#09090b`; surfaces: `#111114` and `#18181c`.
 - Primary font: Poppins. DM Mono is reserved for metadata, dates, and technology labels.
 - Visual language: dark surfaces, restrained red highlights, subtle borders, rounded interactive cards, and consistent spacing.
 - Preserve existing routes, content, analytics events, and WhatsApp contact behavior unless a task explicitly changes them.
 
 ## Blog
 
-- Posts use frontmatter with \`title\`, \`date\`, \`description\`, optional image fields, and tags.
-- Slug = filename. The loader is \`src/content/logs.ts\`.
-- Blog code blocks use the \`.blog-pre\` and \`.hljs-*\` styles in \`src/index.css\`.
+- Posts use frontmatter with `title`, `date`, `description`, optional image fields, and tags.
+- Slug = filename. The loader is `src/content/logs.ts`.
+- Blog code blocks use the `.blog-pre` and `.hljs-*` styles in `src/index.css`.
 
 ## Testing
 
-Vitest + Testing Library + jsdom. Setup file: \`src/test/setup.ts\`; Vite config contains the Vitest configuration.
+Vitest + Testing Library + jsdom. Setup file: `src/test/setup.ts`; Vite config contains the Vitest configuration.

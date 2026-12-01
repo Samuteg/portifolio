@@ -54,11 +54,11 @@ const Navbar = ({ pathPrefix = "" }: NavbarProps) => {
 
   return (
     <header
-      className={\`fixed left-0 top-0 z-50 w-full transition-all duration-300 \${
+      className={`fixed left-0 top-0 z-50 w-full transition-all duration-300 ${
         scrolled || mobileOpen
           ? "nav-glass"
           : "border-b border-transparent bg-canvas/70 backdrop-blur-md"
-      }\`}
+      }`}
     >
       <div className="frame !border-x-0 px-4 py-3 sm:px-6">
         <div className="flex items-center justify-between gap-4">
@@ -83,14 +83,14 @@ const Navbar = ({ pathPrefix = "" }: NavbarProps) => {
             {navLinks.map(({ id, label }) => (
               <a
                 key={id}
-                href={\`\${pathPrefix}#\${id}\`}
+                href={`${pathPrefix}#${id}`}
                 onClick={() => handleNavClick(id)}
                 aria-current={isActive(id) ? "page" : undefined}
-                className={\`relative flex min-h-[44px] items-center text-[0.7rem] font-medium tracking-wide transition-colors duration-200 after:absolute after:bottom-1 after:left-0 after:h-[2px] after:rounded-full after:bg-accent after:transition-all after:duration-200 \${
+                className={`relative flex min-h-[44px] items-center text-[0.7rem] font-medium tracking-wide transition-colors duration-200 after:absolute after:bottom-1 after:left-0 after:h-[2px] after:rounded-full after:bg-accent after:transition-all after:duration-200 ${
                   isActive(id)
                     ? "text-accent-text after:w-full"
                     : "text-ink-mute after:w-0 hover:text-ink hover:after:w-full"
-                }\`}
+                }`}
               >
                 {label}
               </a>
@@ -98,7 +98,7 @@ const Navbar = ({ pathPrefix = "" }: NavbarProps) => {
           </nav>
 
           <a
-            href={\`\${pathPrefix}#contact\`}
+            href={`${pathPrefix}#contact`}
             onClick={() => handleNavClick("contact")}
             className="hidden min-h-[40px] items-center gap-2 rounded-xl border border-accent/35 bg-accent-wash px-4 text-xs font-semibold text-accent-text transition-all duration-200 hover:border-accent hover:bg-accent hover:text-white lg:inline-flex"
           >
@@ -120,20 +120,20 @@ const Navbar = ({ pathPrefix = "" }: NavbarProps) => {
       </div>
 
       <div
-        className={\`overflow-hidden transition-all duration-300 lg:hidden \${
+        className={`overflow-hidden transition-all duration-300 lg:hidden ${
           mobileOpen ? "visible max-h-[28rem] opacity-100" : "invisible max-h-0 opacity-0"
-        }\`}
+        }`}
       >
         <nav id="mobile-nav" className="sheet-glass flex flex-col px-4 py-3" aria-label="Navegação móvel">
           {navLinks.map(({ id, label }) => (
             <a
               key={id}
-              href={\`\${pathPrefix}#\${id}\`}
+              href={`${pathPrefix}#${id}`}
               onClick={() => handleNavClick(id)}
               aria-current={isActive(id) ? "page" : undefined}
-              className={\`flex min-h-[46px] items-center justify-between border-b border-line text-sm font-medium transition-colors last:border-b-0 \${
+              className={`flex min-h-[46px] items-center justify-between border-b border-line text-sm font-medium transition-colors last:border-b-0 ${
                 isActive(id) ? "text-accent-text" : "text-ink-soft hover:text-ink"
-              }\`}
+              }`}
             >
               <span>{label}</span>
               <span aria-hidden="true" className="font-mono text-[0.62rem] text-ink-mute">

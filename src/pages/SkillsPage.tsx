@@ -100,12 +100,12 @@ const SkillItem = ({ brand, icon, label, level }: SkillData) => (
     {typeof level === "number" && (
       <span
         role="img"
-        aria-label={\`Nível \${level} de 5\`}
+        aria-label={`Nível ${level} de 5`}
         className="block h-1 w-12 shrink-0 overflow-hidden rounded-full bg-line sm:w-16"
       >
         <span
           aria-hidden="true"
-          className={\`block h-full rounded-full bg-accent-text transition-[width] duration-700 \${levelWidth[level] ?? "w-0"}\`}
+          className={`block h-full rounded-full bg-accent-text transition-[width] duration-700 ${levelWidth[level] ?? "w-0"}`}
         />
       </span>
     )}

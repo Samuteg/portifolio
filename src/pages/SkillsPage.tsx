@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import {
+  ArrowUpRight,
   Braces,
   Bot,
   Code,
@@ -18,7 +19,8 @@ type SkillData = {
   brand?: BrandIconName;
   icon?: ReactNode;
   label: string;
-  level?: number;
+  /** Concrete proof (project or dev log) instead of an invented level bar. */
+  proof?: { label: string; href: string };
 };
 
 type StackCardProps = {
@@ -83,9 +85,7 @@ const Marquee = () => (
   </div>
 );
 
-const levelWidth = ["w-0", "w-1/5", "w-2/5", "w-3/5", "w-4/5", "w-full"];
-
-const SkillItem = ({ brand, icon, label, level }: SkillData) => (
+const SkillItem = ({ brand, icon, label, proof }: SkillData) => (
   <li className="flex min-w-0 items-center gap-3 border-b border-line py-3 last:border-b-0">
     <span aria-hidden="true" className="flex h-6 w-6 shrink-0 items-center justify-center">
       {brand ? (
@@ -97,17 +97,19 @@ const SkillItem = ({ brand, icon, label, level }: SkillData) => (
     <span className="min-w-0 flex-1 truncate text-sm font-medium text-ink">
       {label}
     </span>
-    {typeof level === "number" && (
-      <span
-        role="img"
-        aria-label={`Nível ${level} de 5`}
-        className="block h-1 w-12 shrink-0 overflow-hidden rounded-full bg-line sm:w-16"
+    {proof && (
+      <a
+        href={proof.href}
+        aria-label={`${label}: ${proof.label}`}
+        className="group inline-flex min-h-[44px] shrink-0 items-center gap-1 font-mono text-[0.6rem] uppercase tracking-[0.08em] text-ink-mute transition-colors hover:text-accent-text"
       >
-        <span
+        <span className="hidden sm:inline">{proof.label}</span>
+        <ArrowUpRight
+          size={12}
           aria-hidden="true"
-          className={`block h-full rounded-full bg-accent-text transition-[width] duration-700 ${levelWidth[level] ?? "w-0"}`}
+          className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
         />
-      </span>
+      </a>
     )}
   </li>
 );
@@ -164,15 +166,30 @@ export default function SkillsPage() {
               title="Frontend"
               icon={<Globe size={17} aria-hidden="true" />}
               skills={[
-                { brand: "html5", label: "HTML5", level: 5 },
-                { brand: "tailwindcss", label: "CSS3 / Tailwind", level: 5 },
-                { brand: "javascript", label: "JavaScript", level: 4 },
-                { brand: "react", label: "React", level: 4 },
-                { brand: "react", label: "React Native", level: 3 },
-                { brand: "nextdotjs", label: "Next.js", level: 4 },
-                { brand: "astro", label: "Astro", level: 4 },
-                { brand: "typescript", label: "TypeScript", level: 4 },
-                { icon: <MonitorSmartphone size={18} />, label: "Responsive Design", level: 5 },
+                { brand: "html5", label: "HTML5" },
+                { brand: "tailwindcss", label: "CSS3 / Tailwind" },
+                { brand: "javascript", label: "JavaScript" },
+                {
+                  brand: "react",
+                  label: "React",
+                  proof: { label: "projeto", href: "/projetos/tasknest" },
+                },
+                { brand: "react", label: "React Native" },
+                { brand: "nextdotjs", label: "Next.js" },
+                {
+                  brand: "astro",
+                  label: "Astro",
+                  proof: { label: "projeto", href: "/projetos/samutegdev" },
+                },
+                {
+                  brand: "typescript",
+                  label: "TypeScript",
+                  proof: {
+                    label: "dev log",
+                    href: "/log/task-nest-refatorando-um-saa-s-de-gestao-de-tarefas-com-type-safety-de-ponta-a-ponta",
+                  },
+                },
+                { icon: <MonitorSmartphone size={18} />, label: "Responsive Design" },
               ]}
             />
 
@@ -180,16 +197,36 @@ export default function SkillsPage() {
               title="Backend"
               icon={<Server size={17} aria-hidden="true" />}
               skills={[
-                { brand: "nodedotjs", label: "Node.js", level: 4 },
-                { brand: "fastify", label: "Fastify", level: 4 },
-                { brand: "express", label: "Express", level: 4 },
-                { brand: "springboot", label: "Spring Boot", level: 3 },
-                { brand: "go", label: "Golang", level: 3 },
-                { brand: "openjdk", label: "Java", level: 4 },
-                { brand: "python", label: "Python", level: 3 },
-                { icon: <Braces size={18} />, label: "REST APIs", level: 5 },
-                { brand: "mongodb", label: "MongoDB", level: 4 },
-                { brand: "sqlite", label: "SQLite", level: 4 },
+                {
+                  brand: "nodedotjs",
+                  label: "Node.js",
+                  proof: { label: "certificado", href: "/certificados" },
+                },
+                { brand: "fastify", label: "Fastify" },
+                {
+                  brand: "express",
+                  label: "Express",
+                  proof: { label: "projeto", href: "/projetos/tasknest" },
+                },
+                {
+                  brand: "springboot",
+                  label: "Spring Boot",
+                  proof: { label: "certificado", href: "/certificados" },
+                },
+                {
+                  brand: "go",
+                  label: "Golang",
+                  proof: { label: "projeto", href: "/projetos/devbox-cli" },
+                },
+                {
+                  brand: "openjdk",
+                  label: "Java",
+                  proof: { label: "certificado", href: "/certificados" },
+                },
+                { brand: "python", label: "Python" },
+                { icon: <Braces size={18} />, label: "REST APIs" },
+                { brand: "mongodb", label: "MongoDB" },
+                { brand: "sqlite", label: "SQLite" },
               ]}
             />
 
@@ -197,12 +234,33 @@ export default function SkillsPage() {
               title="DevOps & Tools"
               icon={<Wrench size={17} aria-hidden="true" />}
               skills={[
-                { brand: "docker", label: "Docker", level: 4 },
-                { brand: "linux", label: "Linux", level: 5 },
-                { brand: "git", label: "Git & GitHub", level: 5 },
-                { brand: "githubactions", label: "CI / CD", level: 2 },
-                { brand: "vercel", label: "Deployment", level: 4 },
-                { icon: <Bot size={18} />, label: "Automação", level: 1 },
+                {
+                  brand: "docker",
+                  label: "Docker",
+                  proof: {
+                    label: "dev log",
+                    href: "/log/docker-nos-meus-projetos-atuais",
+                  },
+                },
+                {
+                  brand: "linux",
+                  label: "Linux",
+                  proof: {
+                    label: "dev log",
+                    href: "/log/da-migracao-do-arch-linux-para-o-void-linux",
+                  },
+                },
+                { brand: "git", label: "Git & GitHub" },
+                { brand: "githubactions", label: "CI / CD" },
+                {
+                  brand: "vercel",
+                  label: "Deployment",
+                  proof: {
+                    label: "dev log",
+                    href: "/log/deploy-em-producao-a-batalha-vercel-vs-railway-e-por-que-tudo-deu-errado",
+                  },
+                },
+                { icon: <Bot size={18} />, label: "Automação" },
               ]}
             />
           </div>

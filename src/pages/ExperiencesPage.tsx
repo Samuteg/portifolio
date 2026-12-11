@@ -6,19 +6,7 @@ import {
 import PageTransition from "../components/PageTransition";
 import SectionHeader from "../components/SectionHeader";
 import Reveal from "../components/Reveal";
-import CertificadoJava from "../assets/CertificadoJavaIntermediario.webp";
-
-import CertificadoJavaFundamentos from "../assets/Certificado_Fundamentos_de_Java.pdf";
-import CertificadoSpringFundamentos from "../assets/Certificado_Fundamentos_do_Spring_Boot.pdf";
-import CertificadoSpring from "../assets/Certificado_Minicurso_de_JavaSpring.pdf";
-import CertificadoClaude from "../assets/claude101.pdf";
-import CertificadoBdIA from "../assets/certificadoFundIAMicrosoft.pdf";
-
-import CertificadoJavaFundamentosFoto from "../assets/CertificadoFundamentosFoto.webp";
-import CertificadoSpringFundamentosFoto from "../assets/fundamentoSpringFoto.webp";
-import CertificadoSpringFoto from "../assets/cursoSpringFoto.webp";
-import CertificadoClaudeFoto from "../assets/claude101ft.webp";
-import CertificadoBdIAft from "../assets/CertificadoBradescoIAft.webp";
+import { certificates, type Certificate } from "../content/certificates";
 
 const experiences = [
   {
@@ -60,18 +48,11 @@ const SubHeader = ({ title }: { title: string }) => (
   </div>
 );
 
-const CertCard = ({ pdf, image, alt, title, tech, org }: {
-  pdf: string;
-  image: string;
-  alt: string;
-  title: string;
-  tech: string;
-  org: string;
-}) => (
+const CertCard = ({ pdf, image, imageAlt, title, area, issuer, year }: Certificate) => (
   <div className="flex gap-4 p-4 sm:p-5">
     <img
       src={image}
-      alt={alt}
+      alt={imageAlt}
       loading="lazy"
       className="w-20 h-24 object-cover rounded-md border border-line shrink-0 bg-card2"
     />
@@ -79,76 +60,32 @@ const CertCard = ({ pdf, image, alt, title, tech, org }: {
       <p className="eyebrow mb-1.5">certificação</p>
       <h4 className="card-title mb-2.5">{title}</h4>
       <div className="flex flex-wrap gap-1.5 mb-3">
-        <span className="tag">{tech}</span>
-        <span className="tag">{org}</span>
+        <span className="tag">{area}</span>
+        <span className="tag">{issuer}</span>
+        {year && <span className="tag">{year}</span>}
       </div>
-      <a
-        href={pdf}
-        target="_blank"
-        rel="noreferrer"
-        className="group mt-auto inline-flex items-center gap-1.5 font-mono text-[0.65rem] uppercase tracking-[0.08em] text-ink-mute hover:text-accent-text transition-colors"
-      >
-        Ver certificado
-        <ArrowUpRight
-          size={12}
-          aria-hidden="true"
-          className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-        />
-      </a>
+      {pdf ? (
+        <a
+          href={pdf}
+          target="_blank"
+          rel="noreferrer"
+          className="group mt-auto inline-flex min-h-[44px] items-center gap-1.5 font-mono text-[0.65rem] uppercase tracking-[0.08em] text-ink-mute hover:text-accent-text transition-colors"
+        >
+          Ver certificado
+          <ArrowUpRight
+            size={12}
+            aria-hidden="true"
+            className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+          />
+        </a>
+      ) : (
+        <span className="mt-auto font-mono text-[0.65rem] uppercase tracking-[0.08em] text-ink-mute">
+          Prévia da imagem
+        </span>
+      )}
     </div>
   </div>
 );
-
-const certificates = [
-  {
-    pdf: CertificadoJavaFundamentos,
-    image: CertificadoJavaFundamentosFoto,
-    alt: "Certificado Java Fundamentos",
-    title: "Java Fundamentos",
-    tech: "Java",
-    org: "Rocketseat",
-  },
-  {
-    pdf: CertificadoJavaFundamentos,
-    image: CertificadoJava,
-    alt: "Certificado Java Intermediário",
-    title: "Java Intermediário",
-    tech: "Java",
-    org: "Sololearning",
-  },
-  {
-    pdf: CertificadoSpringFundamentos,
-    image: CertificadoSpringFundamentosFoto,
-    alt: "Certificado Spring Fundamentos",
-    title: "Spring Boot Fundamentos",
-    tech: "Spring Boot",
-    org: "Rocketseat",
-  },
-  {
-    pdf: CertificadoSpring,
-    image: CertificadoSpringFoto,
-    alt: "Certificado Spring",
-    title: "Spring Boot",
-    tech: "Spring Boot",
-    org: "Rocketseat",
-  },
-  {
-    pdf: CertificadoClaude,
-    image: CertificadoClaudeFoto,
-    alt: "Certificado Claude 101",
-    title: "Claude 101",
-    tech: "IA",
-    org: "Anthropic",
-  },
-  {
-    pdf: CertificadoBdIA,
-    image: CertificadoBdIAft,
-    alt: "Certificado Microsoft",
-    title: "Microsoft",
-    tech: "IA",
-    org: "Microsoft",
-  },
-];
 
 const ExperiencesPage = () => {
   const oddCount = certificates.length % 2 === 1;
@@ -281,6 +218,23 @@ const ExperiencesPage = () => {
                 </Reveal>
               </div>
             ))}
+          </div>
+
+          <div className="px-4 sm:px-6 py-5">
+            <a
+              href="/certificados"
+              className="group inline-flex min-h-[44px] items-center gap-1.5 font-mono text-[0.65rem] uppercase tracking-[0.08em] text-accent-text transition-colors hover:text-ink"
+            >
+              Ver página de certificados
+              <ArrowUpRight
+                size={13}
+                aria-hidden="true"
+                className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+              />
+              <span className="text-ink-mute normal-case tracking-normal">
+                ({certificates.length} certificados, com busca e filtro)
+              </span>
+            </a>
           </div>
         </div>
       </section>

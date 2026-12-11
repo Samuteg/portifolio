@@ -3,12 +3,13 @@ import ReactMarkdown from "react-markdown";
 import rehypeHighlight from "rehype-highlight";
 import { ArrowLeft } from "lucide-react";
 import PageTransition from "../components/PageTransition";
+import { usePageMeta } from "../hooks/usePageMeta";
 import {
   extractLogHeadings,
   formatLogDateLong,
+  loadLogBody,
   logPostBySlug,
   logPosts,
-  logReadingTime,
   type LogHeading,
 } from "../content/logs";
 
@@ -19,8 +20,6 @@ type LogPostPageProps = {
 type HeadingProps = React.ComponentProps<"h2"> & {
   node?: { position?: { start: { line: number } } };
 };
-
-const BASE_TITLE = "Samuel | Desenvolvedor Full-Stack";
 
 const createMarkdownComponents = (ids: Map<number, string>) => ({
   h2: ({ children, node }: HeadingProps) => (
@@ -130,7 +129,28 @@ const LogPostPage = ({ slug }: LogPostPageProps) => {
   const newer = index > 0 ? logPosts[index - 1] : null;
   const older = post && index >= 0 && index < logPosts.length - 1 ? logPosts[index + 1] : null;
 
-  const headings = useMemo(() => (post ? extractLogHeadings(post.body) : []), [post]);
+  const [loadedBody, setLoadedBody] = useState<{ slug: string; body: string } | null>(null);
+  const [failedSlug, setFailedSlug] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!post) return;
+    let cancelled = false;
+    loadLogBody(post.slug)
+      .then((text) => {
+        if (!cancelled) setLoadedBody({ slug: post.slug, body: text });
+      })
+      .catch(() => {
+        if (!cancelled) setFailedSlug(post.slug);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [post]);
+
+  const body = post && loadedBody?.slug === post.slug ? loadedBody.body : null;
+  const bodyError = post ? failedSlug === post.slug : false;
+
+  const headings = useMemo(() => (body ? extractLogHeadings(body) : []), [body]);
   const headingIds = useMemo(
     () => new Map(headings.map((heading) => [heading.line, heading.id])),
     [headings]
@@ -142,15 +162,11 @@ const LogPostPage = ({ slug }: LogPostPageProps) => {
 
   const [activeId, setActiveId] = useState("");
 
-  useEffect(() => {
-    if (!post) return;
-    document.title = `${post.title} — Samuel`;
-    const meta = document.querySelector('meta[name="description"]');
-    meta?.setAttribute("content", post.description);
-    return () => {
-      document.title = BASE_TITLE;
-    };
-  }, [post]);
+  usePageMeta(
+    post ? `${post.title} — Samuel` : "Samuel | Desenvolvedor Full-Stack",
+    post?.description ??
+      "Samuel — Desenvolvedor Full-Stack. Portfólio com projetos, habilidades e serviços de desenvolvimento web, automação e design.",
+  );
 
   useEffect(() => {
     if (headings.length === 0 || typeof IntersectionObserver === "undefined") return;
@@ -180,7 +196,7 @@ const LogPostPage = ({ slug }: LogPostPageProps) => {
           <div className="frame border-x border-b border-line px-4 sm:px-6 py-20 text-center">
             <h1 className="page-title mb-3">Post não encontrado</h1>
             <p className="text-ink-soft text-sm mb-6">Esse dev log não existe ou foi removido.</p>
-            <a href="/#devlogs" className="btn-primary">
+            <a href="/devlogs" className="btn-primary">
               <ArrowLeft size={16} aria-hidden="true" />
               Voltar para os logs
             </a>
@@ -197,8 +213,8 @@ const LogPostPage = ({ slug }: LogPostPageProps) => {
           <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_19rem]">
             <article className="min-w-0 px-4 sm:px-8 py-8 pb-16">
               <a
-                href="/#devlogs"
-                className="group inline-flex items-center gap-2 rounded-lg border border-line-strong px-4 py-2.5 text-sm font-medium text-ink hover:border-ink-mute hover:bg-wash transition-colors"
+                href="/devlogs"
+                className="group inline-flex items-center gap-2 rounded-lg border border-line-strong min-h-[44px] px-4 py-2.5 text-sm font-medium text-ink hover:border-ink-mute hover:bg-wash transition-colors"
               >
                 <ArrowLeft
                   size={15}
@@ -211,7 +227,7 @@ const LogPostPage = ({ slug }: LogPostPageProps) => {
               <p className="meta mt-10 mb-4 flex flex-wrap items-center gap-2">
                 {post.date && <span>{formatLogDateLong(post.date)}</span>}
                 {post.date && <span aria-hidden="true">•</span>}
-                <span>{logReadingTime(post.body)} min de leitura</span>
+                <span>{post.readingTime} min de leitura</span>
               </p>
 
               <h1 className="page-title mb-5">{post.title}</h1>
@@ -237,11 +253,26 @@ const LogPostPage = ({ slug }: LogPostPageProps) => {
                 </figure>
               )}
 
-              <div className="blog-prose">
-                <ReactMarkdown rehypePlugins={[rehypeHighlight]} components={markdownComponents}>
-                  {post.body}
-                </ReactMarkdown>
-              </div>
+              {bodyError ? (
+                <div className="border border-line rounded-xl px-4 py-8 text-center sm:px-6">
+                  <p className="mb-2 text-sm font-medium text-ink">
+                    Não foi possível carregar este artigo.
+                  </p>
+                  <p className="text-sm text-ink-soft">
+                    Tente recarregar a página em alguns instantes.
+                  </p>
+                </div>
+              ) : body ? (
+                <div className="blog-prose">
+                  <ReactMarkdown rehypePlugins={[rehypeHighlight]} components={markdownComponents}>
+                    {body}
+                  </ReactMarkdown>
+                </div>
+              ) : (
+                <p role="status" className="text-sm text-ink-soft">
+                  Carregando artigo…
+                </p>
+              )}
             </article>
 
             {headings.length > 0 && (

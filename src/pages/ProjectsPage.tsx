@@ -2,81 +2,29 @@ import { ExternalLink, Github, Star, Calendar } from "lucide-react";
 import PageTransition from "../components/PageTransition";
 import SectionHeader from "../components/SectionHeader";
 import Reveal from "../components/Reveal";
-import ThreeDCard from "../components/ThreeDCard";
-import devbox_print from "../assets/debox_print.webp";
-import taskprint from "../assets/taskprint.webp";
-import blog_print from "../assets/blog_print.png";
+import { projects, type Project } from "../content/projects";
+import { usePageMeta } from "../hooks/usePageMeta";
 
-const projects = [
-  {
-    title: "SamutegDev",
-    description:
-      "Blog pessoal e portfólio de projetos, com foco em performance, SEO e experiência do usuário. Desenvolvido com Astro.",
-    problem:
-      "Precisava de um único espaço que unificasse escrita técnica, documentação de projetos e o próprio portfólio, sem o overhead de um framework de blog genérico.",
-    solution:
-      "Construi um site estático com Astro e KeyStatic: renderização por build, assets otimizados automaticamente e rotas geradas a partir do conteúdo em markdown. A interface é leve, acessível e indexável por padrão.",
-    highlights: [
-      "Renderização estática por build com hidratação seletiva",
-      "SEO por construtor: metadados, Open Graph e sitemap gerados a partir do conteúdo",
-      "Editor de posts em markdown com destaque de sintaxe e headings gerados automaticamente",
-    ],
-    image: blog_print,
-    tags: ["Astro", "Css", "React", "KeyStatic"],
-    date: "Jan 2026",
-    liveUrl: "https://samuteg-dev.vercel.app/",
-    codeUrl: "https://github.com/Samuteg/SamutegDev",
-    featured: true,
-  },
-  {
-    title: "TaskNest",
-    description:
-      "Sistema de gestão de tarefas e projetos com quadro Kanban nativo. Membros podem visualizar e mover tarefas entre estados — Pendente, Em Progresso e Concluído — de forma fluida e intuitiva.",
-    problem:
-      "Equipes pequenas precisavam de uma ferramenta de gestão que fosse simples o suficiente para adotar no dia a dia, mas com um quadro Kanban que não travasse em telas pequenas.",
-    solution:
-      "API em Node.js + Express com MongoDB para persistência e uma camada de Next.js que renderiza o quadro como uma grade fluida. Arrastar soltar entre colunas é feito com HTML5 drag-and-drop, sem dependências pesadas.",
-    highlights: [
-      "Quadro Kanban com arrastar-e-soltar nativo entre três estados",
-      "Backend em Node.js/Express com MongoDB e rotas REST",
-      "Layout responsivo que mantém a grade legível de mobile à desktop",
-    ],
-    image: taskprint,
-    tags: ["Node.js", "Express", "MongoDB", "Next.js"],
-    date: "Mar 2026",
-    liveUrl: "https://task-nest-lac.vercel.app/",
-    codeUrl: "https://github.com/Samuteg/TaskNest",
-    featured: false,
-  },
-  {
-    title: "DevBox CLI",
-    description:
-      'CLI de alta performance feita em Go para eliminar a fricção do dia-a-dia de desenvolvimento. Scaffolding de arquiteturas, git best practices e automação do "boring stuff".',
-    problem:
-      "Configurar um novo projeto — estrutura de pastas, configs de git, linters, scripts de build — consome tempo que deveria ser gasto construindo.",
-    solution:
-      "CLI em Go com Cobra para argumentos e Viper para configuração: um comando inicia um novo projeto com a arquitetura desejada, aplica best practices de git e automatiza tarefas repetitivas. O Go garante binário único e startup instantâneo.",
-    highlights: [
-      "Scaffolding de arquiteturas com um único comando",
-      "Binário estático em Go — sem runtime, sem instalação de dependências",
-      "Integração com Promptui para interação interativa no terminal",
-    ],
-    image: devbox_print,
-    tags: ["Go", "Cobra", "Viper", "Promptui", "Go-git"],
-    date: "Jan 2026",
-    codeUrl: "https://github.com/Samuteg/DevboxCLI",
-    featured: false,
-  },
-];
-
-const ProjectLinks = ({ liveUrl, codeUrl }: { liveUrl?: string; codeUrl?: string }) => (
+const ProjectLinks = ({ slug, title, liveUrl, codeUrl }: { slug: string; title: string; liveUrl?: string; codeUrl?: string }) => (
   <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+    <a
+      href={`/projetos/${slug}`}
+      aria-label={`Ver detalhes do projeto ${title}`}
+      className="group inline-flex min-h-[44px] items-center gap-1.5 font-mono text-[0.7rem] uppercase tracking-[0.08em] text-accent-text"
+    >
+      Detalhes
+      <ExternalLink
+        size={13}
+        aria-hidden="true"
+        className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+      />
+    </a>
     {liveUrl && (
       <a
         href={liveUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="group inline-flex items-center gap-1.5 font-mono text-[0.7rem] uppercase tracking-[0.08em] text-accent-text"
+        className="group inline-flex min-h-[44px] items-center gap-1.5 font-mono text-[0.7rem] uppercase tracking-[0.08em] text-accent-text"
       >
         Ver projeto
         <ExternalLink
@@ -91,7 +39,7 @@ const ProjectLinks = ({ liveUrl, codeUrl }: { liveUrl?: string; codeUrl?: string
         href={codeUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="group inline-flex items-center gap-1.5 font-mono text-[0.7rem] uppercase tracking-[0.08em] text-ink-mute hover:text-ink transition-colors"
+        className="group inline-flex min-h-[44px] items-center gap-1.5 font-mono text-[0.7rem] uppercase tracking-[0.08em] text-ink-mute hover:text-ink transition-colors"
       >
         <Github size={13} aria-hidden="true" />
         Código
@@ -100,7 +48,17 @@ const ProjectLinks = ({ liveUrl, codeUrl }: { liveUrl?: string; codeUrl?: string
   </div>
 );
 
-const FeaturedCard = ({ project, index }: { project: (typeof projects)[number]; index: number }) => (
+const FeaturedCard = ({
+  project,
+  index,
+  headingLevel = 3,
+}: {
+  project: Project;
+  index: number;
+  headingLevel?: 2 | 3;
+}) => {
+  const HeadingTag = headingLevel === 2 ? "h2" : "h3";
+  return (
   <Reveal delay={index}>
     <article className="grid grid-cols-1 md:grid-cols-[1.05fr_1fr]">
       <div className="project-featured-media relative aspect-[16/10] min-h-0 overflow-hidden border-b border-line bg-card2 group md:aspect-auto md:min-h-full md:border-b-0 md:border-r">
@@ -108,14 +66,13 @@ const FeaturedCard = ({ project, index }: { project: (typeof projects)[number]; 
           src={project.image}
           alt={`Preview do projeto ${project.title}`}
           loading="lazy"
-          className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+          className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
         />
       </div>
 
-      <ThreeDCard maxTilt={6} scaleOnHover={1.015} glare>
-        <div className="flex flex-col justify-center p-6 sm:p-8">
+      <div className="flex flex-col justify-center p-6 sm:p-8">
           <div className="flex flex-wrap items-center gap-3 mb-2.5">
-            <h3 className="section-title">{project.title}</h3>
+            <HeadingTag className="section-title">{project.title}</HeadingTag>
             <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-accent-wash border border-line font-mono text-[0.6rem] uppercase tracking-[0.06em] text-accent-text">
               <Star size={10} fill="currentColor" aria-hidden="true" />
               destaque
@@ -180,14 +137,24 @@ const FeaturedCard = ({ project, index }: { project: (typeof projects)[number]; 
             </span>
           </p>
 
-          <ProjectLinks liveUrl={project.liveUrl} codeUrl={project.codeUrl} />
-        </div>
-      </ThreeDCard>
+          <ProjectLinks slug={project.slug} title={project.title} liveUrl={project.liveUrl} codeUrl={project.codeUrl} />
+      </div>
     </article>
   </Reveal>
-);
+  );
+};
 
-const SecondaryCard = ({ project, index }: { project: (typeof projects)[number]; index: number }) => (
+const SecondaryCard = ({
+  project,
+  index,
+  headingLevel = 3,
+}: {
+  project: Project;
+  index: number;
+  headingLevel?: 2 | 3;
+}) => {
+  const HeadingTag = headingLevel === 2 ? "h2" : "h3";
+  return (
   <Reveal delay={index} className="h-full">
     <article className="group flex h-full flex-col">
       <div className="relative aspect-video overflow-hidden border-b border-line bg-card2">
@@ -195,13 +162,13 @@ const SecondaryCard = ({ project, index }: { project: (typeof projects)[number];
           src={project.image}
           alt={`Preview do projeto ${project.title}`}
           loading="lazy"
-          className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+          className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
         />
       </div>
 
       <div className="flex flex-1 flex-col p-5">
         <div className="flex items-baseline justify-between gap-3 mb-2">
-          <h3 className="card-title">{project.title}</h3>
+          <HeadingTag className="card-title">{project.title}</HeadingTag>
           <span className="meta">{project.date}</span>
         </div>
 
@@ -257,16 +224,27 @@ const SecondaryCard = ({ project, index }: { project: (typeof projects)[number];
         </div>
 
         <div className="mt-auto">
-          <ProjectLinks liveUrl={project.liveUrl} codeUrl={project.codeUrl} />
+          <ProjectLinks slug={project.slug} title={project.title} liveUrl={project.liveUrl} codeUrl={project.codeUrl} />
         </div>
       </div>
     </article>
   </Reveal>
-);
+  );
+};
 
-const ProjectsPage = () => {
+const ProjectsPage = ({ asPage = false }: { asPage?: boolean }) => {
+  usePageMeta(
+    asPage ? "Projetos — Samuel" : "Samuel | Desenvolvedor Full-Stack",
+    asPage
+      ? "Projetos de Samuel: SamutegDev, TaskNest e DevBox CLI, com problema, solução e links."
+      : "Samuel — Desenvolvedor Full-Stack. Portfólio com projetos, habilidades e serviços de desenvolvimento web, automação e design.",
+  );
   const featured = projects.filter((p) => p.featured);
   const rest = projects.filter((p) => !p.featured);
+  // On the standalone page the title is the only h1, so featured projects are
+  // h2 and "Outros projetos" is an h2 section above the remaining h3 cards.
+  const featuredHeadingLevel = asPage ? 2 : 3;
+  const OthersHeadingTag = asPage ? "h2" : "h3";
 
   return (
     <PageTransition>
@@ -275,17 +253,18 @@ const ProjectsPage = () => {
           <SectionHeader
             eyebrow="meu trabalho"
             title="Projetos"
+            titleAs={asPage ? "h1" : "h2"}
             description="Uma seleção dos projetos que mais representam minhas habilidades e paixão por desenvolver soluções impactantes."
           />
 
           {featured.map((project, i) => (
             <div key={project.title} className="border-b border-line">
-              <FeaturedCard project={project} index={i} />
+              <FeaturedCard project={project} index={i} headingLevel={featuredHeadingLevel} />
             </div>
           ))}
 
           <div className="border-b border-line px-4 sm:px-6 py-3.5">
-            <h3 className="section-title">Outros projetos</h3>
+            <OthersHeadingTag className="section-title">Outros projetos</OthersHeadingTag>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 border-b border-line">

@@ -180,7 +180,7 @@ a {
     color: var(--accent-ink);
     font-weight: 600;
     font-size: 0.875rem;
-    transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    transition: background-color 0.2s ease, transform 100ms ease-out, box-shadow 0.2s ease;
     box-shadow: 0 10px 26px rgba(183, 75, 75, 0.15);
   }
   .btn-primary:hover {
@@ -190,7 +190,7 @@ a {
   }
   .btn-primary:active {
     background: var(--accent-active);
-    transform: scale(0.99);
+    transform: scale(0.97);
   }
 
   .btn-quiet {
@@ -206,12 +206,15 @@ a {
     color: var(--text-1);
     font-weight: 500;
     font-size: 0.875rem;
-    transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+    transition: border-color 0.2s ease, background-color 0.2s ease, transform 100ms ease-out;
   }
   .btn-quiet:hover {
     border-color: rgba(216, 121, 121, 0.55);
     background: var(--accent-wash);
     transform: translateY(-1px);
+  }
+  .btn-quiet:active {
+    transform: scale(0.97);
   }
 }
 
@@ -354,34 +357,6 @@ a {
   animation: shimmer 1.5s infinite;
 }
 
-.tilt-card {
-  position: relative;
-  transform-style: preserve-3d;
-  will-change: transform;
-  transition: transform 180ms ease-out;
-}
-.tilt-glare {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: 0.7;
-}
-
-.page-transition {
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-}
-.page-transition--trail {
-  animation: fadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-.page-transition--crossfade {
-  animation: fadeIn 0.35s ease both;
-}
-.page-transition--slide {
-  animation: slideIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
 a.link-trail {
   position: relative;
   text-decoration: none;
@@ -482,12 +457,7 @@ a.link-trail:focus-visible::after { width: 100%; }
   from { opacity: 0; transform: scale(0.97); }
   to { opacity: 1; transform: scale(1); }
 }
-@keyframes slideIn {
-  from { opacity: 0; transform: translateY(22px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.animate-fade-up { animation: fadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.animate-fade-up { animation: fadeUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) both; }
 .animate-fade-in { animation: fadeIn 0.35s ease-out both; }
 .animate-scale-in { animation: scaleIn 0.3s ease-out both; }
 
@@ -519,7 +489,9 @@ a.link-trail:focus-visible::after { width: 100%; }
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-  .tilt-card { transform: none !important; }
+  .marquee-group {
+    animation: none !important;
+  }
 }
 
 @media (prefers-reduced-transparency: reduce) {
@@ -532,6 +504,21 @@ a.link-trail:focus-visible::after { width: 100%; }
   .marquee {
     -webkit-mask-image: none;
     mask-image: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --text-2: #e4e4e7;
+    --text-3: #b4b4bd;
+    --line: rgba(255, 255, 255, 0.22);
+    --line-strong: rgba(255, 255, 255, 0.38);
+    --nav-bg: #09090b;
+  }
+  .nav-glass,
+  .sheet-glass {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
   }
 }
 
@@ -694,10 +681,6 @@ a.link-trail:focus-visible::after { width: 100%; }
     height: 100%;
     object-fit: cover;
   }
-  #projects .tilt-card {
-    transform: none !important;
-    transition: none !important;
-  }
   .contact-modal-backdrop {
     align-items: flex-start;
     padding-top: max(0.75rem, env(safe-area-inset-top));
@@ -740,14 +723,5 @@ a.link-trail:focus-visible::after { width: 100%; }
   .hero-tech-chip {
     padding: 0.35rem 0.5rem;
     font-size: 0.52rem;
-  }
-}
-@media (hover: none), (pointer: coarse) {
-  .tilt-card {
-    transform: none !important;
-    transition: none !important;
-  }
-  .tilt-glare {
-    display: none;
   }
 }

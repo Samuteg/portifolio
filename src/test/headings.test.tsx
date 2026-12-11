@@ -94,7 +94,7 @@ describe("heading hierarchy", () => {
     expect(screen.getByRole("heading", { level: 4, name: "Desenvolvedor Freelancer" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 3, name: "Formação" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 3, name: "Certificados" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { level: 4, name: "Java Fundamentos" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 4, name: "Fundamentos de Java" })).toBeInTheDocument();
   });
 
   it("distinguishes static contact info from actionable links", async () => {

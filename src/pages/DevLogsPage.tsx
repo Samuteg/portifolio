@@ -1,9 +1,8 @@
-import { useState } from "react";
-import { ArrowUpRight, ChevronDown } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import PageTransition from "../components/PageTransition";
 import SectionHeader from "../components/SectionHeader";
 import Reveal from "../components/Reveal";
-import { formatLogDate, logPosts, logReadingTime } from "../content/logs";
+import { formatLogDate, logPosts } from "../content/logs";
 
 const PREVIEW_COUNT = 4;
 
@@ -18,8 +17,7 @@ const cellDivider = (i: number) =>
     .join(" ");
 
 const DevLogsPage = () => {
-  const [showAll, setShowAll] = useState(false);
-  const visible = showAll ? logPosts : logPosts.slice(0, PREVIEW_COUNT);
+  const visible = logPosts.slice(0, PREVIEW_COUNT);
 
   return (
     <PageTransition>
@@ -30,19 +28,17 @@ const DevLogsPage = () => {
             title="Dev Logs"
             description="Artigos e registros sobre o que estou construindo e aprendendo — escritos aqui mesmo, no blog do portfólio."
             action={
-              <button
-                type="button"
-                onClick={() => setShowAll((prev) => !prev)}
-                aria-expanded={showAll}
+              <a
+                href="/devlogs"
                 className="group inline-flex items-center gap-1.5 font-mono text-[0.65rem] uppercase tracking-[0.08em] text-ink-mute hover:text-accent-text transition-colors"
               >
-                {showAll ? "ver menos" : `ver todos (${logPosts.length})`}
-                <ChevronDown
+                {`ver todos (${logPosts.length})`}
+                <ArrowUpRight
                   size={13}
                   aria-hidden="true"
-                  className={`transition-transform duration-300 ${showAll ? "rotate-180" : ""}`}
+                  className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                 />
-              </button>
+              </a>
             }
           />
 
@@ -81,7 +77,7 @@ const DevLogsPage = () => {
                       />
                     </span>
                     <span className="mt-auto ml-auto font-mono text-[0.62rem] uppercase tracking-[0.08em] text-ink-mute">
-                      {logReadingTime(post.body)} min de leitura
+                      {post.readingTime} min de leitura
                     </span>
                   </a>
                 </Reveal>

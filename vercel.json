@@ -17,8 +17,8 @@
       "permanent": true
     },
     {
-      "source": "/devlogs",
-      "destination": "/#devlogs",
+      "source": "/certificates",
+      "destination": "/certificados",
       "permanent": true
     },
     {
@@ -35,6 +35,26 @@
   "rewrites": [
     {
       "source": "/log/:slug",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/certificados",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/devlogs",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/dev-logs",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/projetos",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/projetos/:slug",
       "destination": "/index.html"
     }
   ],

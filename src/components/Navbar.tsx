@@ -45,6 +45,9 @@ const Navbar = ({ pathPrefix = "" }: NavbarProps) => {
   }, []);
 
   const isActive = (id: string) => activeSection === id;
+  const onCertificates =
+    typeof window !== "undefined" &&
+    /^\/(certificados|certificates)\/?$/.test(window.location.pathname);
 
   const handleNavClick = (id: string) => {
     setActiveSection(id);
@@ -95,12 +98,23 @@ const Navbar = ({ pathPrefix = "" }: NavbarProps) => {
                 {label}
               </a>
             ))}
+            <a
+              href="/certificados"
+              aria-current={onCertificates ? "page" : undefined}
+              className={`relative flex min-h-[44px] items-center text-[0.7rem] font-medium tracking-wide transition-colors duration-200 after:absolute after:bottom-1 after:left-0 after:h-[2px] after:rounded-full after:bg-accent after:transition-all after:duration-200 ${
+                onCertificates
+                  ? "text-accent-text after:w-full"
+                  : "text-ink-mute after:w-0 hover:text-ink hover:after:w-full"
+              }`}
+            >
+              Certificados
+            </a>
           </nav>
 
           <a
             href={`${pathPrefix}#contact`}
             onClick={() => handleNavClick("contact")}
-            className="hidden min-h-[40px] items-center gap-2 rounded-xl border border-line-strong bg-accent-wash px-4 text-xs font-semibold text-accent-text transition-all duration-200 hover:border-accent hover:bg-accent hover:text-white lg:inline-flex"
+            className="hidden min-h-[44px] items-center gap-2 rounded-xl border border-line-strong bg-accent-wash px-4 text-xs font-semibold text-accent-text transition-all duration-200 hover:border-accent hover:bg-accent hover:text-white lg:inline-flex"
           >
             Vamos conversar
             <ArrowUpRight size={14} aria-hidden="true" />
@@ -141,6 +155,18 @@ const Navbar = ({ pathPrefix = "" }: NavbarProps) => {
               </span>
             </a>
           ))}
+          <a
+            href="/certificados"
+            aria-current={onCertificates ? "page" : undefined}
+            className={`flex min-h-[46px] items-center justify-between border-b border-line text-sm font-medium transition-colors ${
+              onCertificates ? "text-accent-text" : "text-ink-soft hover:text-ink"
+            }`}
+          >
+            <span>Certificados</span>
+            <span aria-hidden="true" className="font-mono text-[0.62rem] text-ink-mute">
+              {onCertificates ? "//" : "↗"}
+            </span>
+          </a>
         </nav>
       </div>
     </header>

@@ -32,7 +32,7 @@ const Footer = () => {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={label}
-              className="flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-card text-ink-mute transition-all duration-200 hover:-translate-y-1 hover:border-accent/45 hover:text-accent-text"
+              className="flex h-11 w-11 items-center justify-center rounded-xl border border-line bg-card text-ink-mute transition-all duration-200 hover:-translate-y-1 hover:border-accent/45 hover:text-accent-text"
             >
               <Icon size={16} aria-hidden="true" />
             </a>

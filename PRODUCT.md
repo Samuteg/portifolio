@@ -17,7 +17,7 @@ The dev logs are first-person technical writing by Samuel; they are not a separa
 
 ## Product Purpose
 
-Samuel's personal portfolio at https://samuteg.vercel.app. It presents his services, skills, projects, experience, certificates, and writing in one place. Success means a visitor starts a conversation — the primary path is the home-page quote modal that opens a prefilled WhatsApp message — or leaves with enough evidence to shortlist him for a role.
+Samuel's personal portfolio at https://portifoliosamuteg.vercel.app. It presents his services, skills, projects, experience, certificates, and writing in one place. Success means a visitor starts a conversation — the primary path is the home-page quote modal that opens a prefilled WhatsApp message — or leaves with enough evidence to shortlist him for a role.
 
 ## Positioning
 
@@ -33,7 +33,7 @@ Backend range: Java/Spring alongside Node.js and Go, covering both enterprise an
 
 ## Capabilities and Constraints
 
-- Sections: Home, Services, Skills, Projects, Dev Logs, Experience, Contact; individual posts live at `/log/<slug>`.
+- Sections: Home, Services, Skills, Projects, Dev Logs, Experience, Contact; individual posts live at `/log/<slug>`. Dedicated pages: `/certificados`, `/devlogs` (searchable archive), `/projetos`, and `/projetos/<slug>` (project detail).
 - Services offered: web development, UI/UX design, automation and scripts, apps and mobile.
 - Public projects: SamutegDev (Astro blog and portfolio), TaskNest (Kanban task management), DevBox CLI (Go developer CLI).
 - Confirmed contact facts: samuneveslopes@gmail.com; WhatsApp +55 11 5849-1828; 99freelas /Samuteg10; GitHub @Samuteg; LinkedIn /in/samu-teg; X and Instagram @samuteg10.
@@ -52,8 +52,8 @@ Backend range: Java/Spring alongside Node.js and Go, covering both enterprise an
 
 - Profile photo: `src/assets/profile.webp`.
 - Project screenshots: `src/assets/blog_print.png`, `src/assets/taskprint.webp`, `src/assets/debox_print.webp`.
-- Seven certificate PDFs with preview images in `src/assets/`: Java Fundamentals and Intermediate, Spring Boot Fundamentals and Mini-course, Claude 101, Microsoft AI, and Node.js.
-- 22 first-person dev log posts in `content/logs/`.
+- Seven certificates in `src/content/certificates.ts` with preview images in `src/assets/` (Java Fundamentos, Java Intermediário, Spring Boot Fundamentos, Minicurso de Java, Node.js APIs, AI-900 Azure, Claude 101). Five have PDFs in `src/assets/`; Java Intermediário and Node.js have preview images only until their PDFs are added. Never link one certificate card to another certificate's PDF.
+- 22 published first-person dev log posts in `content/logs/` (plus drafts flagged `draft: true`, excluded from the generated index and sitemap).
 - Live project URLs and public GitHub repositories for SamutegDev, TaskNest, and DevBox CLI.
 - Absent: client testimonials, case studies with metrics, pricing, press coverage, and a downloadable CV. Future work must not invent them.
 

@@ -28,6 +28,21 @@ describe("App", () => {
     expect(await screen.findAllByText("Contato")).not.toHaveLength(0);
   });
 
+  it("scrolls to the fragment target after lazy sections mount (cross-route anchor)", async () => {
+    window.history.pushState({}, "", "/#contact");
+    try {
+      render(<App />);
+      await waitFor(
+        () => {
+          expect(document.getElementById("contact")).toHaveFocus();
+        },
+        { timeout: 5000 },
+      );
+    } finally {
+      window.history.pushState({}, "", "/");
+    }
+  });
+
   it("offers a skip link that targets the main content", () => {
     render(<App />);
     const skip = screen.getByRole("link", { name: /pular para o conteúdo/i });

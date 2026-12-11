@@ -1,5 +1,5 @@
 import { describe, it, expect, afterEach } from "vitest";
-import { render, screen, fireEvent, cleanup } from "@testing-library/react";
+import { render, screen, cleanup } from "@testing-library/react";
 import DevLogsPage from "../pages/DevLogsPage";
 
 const GO_POST_TITLE = "Exercício em Go: calculando médias de uma turma";
@@ -18,16 +18,12 @@ describe("DevLogsPage — blog próprio", () => {
     expect(screen.getByText(GO_POST_TITLE)).toBeInTheDocument();
   });
 
-  it("mostra 4 posts inicialmente e expande com ver todos", () => {
+  it("mostra 4 posts na prévia e linka o arquivo completo em /devlogs", () => {
     render(<DevLogsPage />);
     expect(screen.getAllByRole("heading", { level: 3 })).toHaveLength(4);
 
-    fireEvent.click(screen.getByRole("button", { name: /ver todos/i }));
-    const expanded = screen.getAllByRole("heading", { level: 3 });
-    expect(expanded.length).toBeGreaterThan(4);
-
-    fireEvent.click(screen.getByRole("button", { name: /ver menos/i }));
-    expect(screen.getAllByRole("heading", { level: 3 })).toHaveLength(4);
+    const archive = screen.getByRole("link", { name: /ver todos/i });
+    expect(archive).toHaveAttribute("href", "/devlogs");
   });
 
   it("linka cada post para sua própria página em /log/<slug>", () => {

@@ -2,7 +2,8 @@ import { useRef, useState, useEffect } from "react";
 
 export function useInView<T extends HTMLElement = HTMLDivElement>(options?: IntersectionObserverInit) {
   const ref = useRef<T>(null);
-  const [inView, setInView] = useState(false);
+  // Without IntersectionObserver, show content instead of hiding it forever.
+  const [inView, setInView] = useState(() => typeof IntersectionObserver === "undefined");
 
   useEffect(() => {
     const el = ref.current;

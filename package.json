@@ -6,7 +6,8 @@
   "packageManager": "pnpm@10.26.0",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "generate-log-index": "node scripts/generate-log-index.mjs",
+    "build": "node scripts/generate-log-index.mjs && vite build",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest",

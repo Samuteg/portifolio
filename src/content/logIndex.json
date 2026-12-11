@@ -1,0 +1,262 @@
+[
+  {
+    "slug": "menos-brilho-mais-tipografia-o-redesign-editorial-do-samuteg-dev",
+    "title": "Menos brilho, mais tipografia: o redesign editorial do SamutegDev",
+    "date": "2026-10-12",
+    "description": "Você está lendo este post dentro do próprio redesign. Essa é a melhor forma de mostrar a mudança: antes, o blog usava glassmorphism, gradientes e três cores de destaque; agora, ele segue uma direção editorial, com papel quente, tipografia maior e um único laranja queimado como acento.",
+    "tags": [
+      "blog"
+    ],
+    "readingTime": 4
+  },
+  {
+    "slug": "task-nest-refatorando-um-saa-s-de-gestao-de-tarefas-com-type-safety-de-ponta-a-ponta",
+    "title": "TaskNest: refatorando um SaaS de gestão de tarefas com type-safety de ponta a ponta",
+    "date": "2026-10-07",
+    "description": "Recentemente refatorei o TaskNest, minha plataforma SaaS de gestão de tarefas.",
+    "image": "/log-images/task-nest-refatorando-um-saa-s-de-gestao-de-tarefas-com-type-safety-de-ponta-a-ponta.webp",
+    "tags": [
+      "tasknest",
+      "typescript",
+      "saas"
+    ],
+    "readingTime": 8
+  },
+  {
+    "slug": "exercicio-em-go-calculando-medias-de-uma-turma",
+    "title": "Exercício em Go: calculando médias de uma turma",
+    "date": "2026-09-28",
+    "description": "Neste exercício, desenvolvi um pequeno sistema em Go para representar alunos, disciplinas e notas.",
+    "image": "/log-images/exercicio-em-go-calculando-medias-de-uma-turma.webp",
+    "tags": [
+      "go",
+      "exercicio"
+    ],
+    "readingTime": 5
+  },
+  {
+    "slug": "structs-em-go-organizando-dados-de-forma-clara",
+    "title": "Structs em Go: organizando dados de forma clara",
+    "date": "2026-09-25",
+    "description": "Structs são uma das principais ferramentas de Go para representar entidades e agrupar diferentes tipos de dados em uma única estrutura. Elas são muito usadas em APIs, sistemas backend, bancos de dados e praticamente qualquer projeto que precise modelar informações.",
+    "image": "/log-images/structs-em-go-organizando-dados-de-forma-clara.webp",
+    "tags": [
+      "go"
+    ],
+    "readingTime": 5
+  },
+  {
+    "slug": "maps-em-go-o-guia-completo",
+    "title": "Maps em Go: o guia completo",
+    "date": "2026-09-09",
+    "description": "Se você já usou dicionários em Python, HashMaps em Java ou objetos em JavaScript, vai se sentir familiar com maps, mas há algumas particularidades importantes em Go.",
+    "image": "/log-images/maps-em-go-o-guia-completo.webp",
+    "tags": [
+      "go"
+    ],
+    "readingTime": 4
+  },
+  {
+    "slug": "slices-em-go-o-guia-completo",
+    "title": "Slices em Go: o guia completo",
+    "date": "2026-09-08",
+    "description": "Slices são uma das estruturas de dados mais usadas em Go",
+    "image": "/log-images/slices-em-go-o-guia-completo.webp",
+    "tags": [
+      "go"
+    ],
+    "readingTime": 4
+  },
+  {
+    "slug": "ponteiros-em-go-o-que-sao-e-como-usar",
+    "title": "Ponteiros em Go: o que são e como usar",
+    "date": "2026-09-06",
+    "description": "Ponteiros em Go são uma das características mais importantes da linguagem para quem quer entender melhor como o gerenciamento de memória funciona",
+    "image": "/log-images/ponteiros-em-go-o-que-sao-e-como-usar.webp",
+    "tags": [
+      "go"
+    ],
+    "readingTime": 3
+  },
+  {
+    "slug": "go-fence-minha-propria-ferramenta-de-pentest-em-go",
+    "title": "GoFence: minha própria ferramenta de pentest em Go",
+    "date": "2026-09-05",
+    "description": "Recentemente desenvolvi o GoFence, uma ferramenta de pentest escrita inteiramente em Go.",
+    "image": "/log-images/go-fence-minha-propria-ferramenta-de-pentest-em-go.webp",
+    "tags": [
+      "go",
+      "seguranca"
+    ],
+    "readingTime": 3
+  },
+  {
+    "slug": "do-nix-os-para-o-mx-linux-com-fluxbox",
+    "title": "Do NixOS para o MX Linux com Fluxbox",
+    "date": "2026-09-04",
+    "description": "Depois de migrar do Void Linux para o NixOS, imaginei que teria um sistema mais organizado.",
+    "image": "/log-images/do-nix-os-para-o-mx-linux-com-fluxbox.webp",
+    "tags": [
+      "linux"
+    ],
+    "readingTime": 3
+  },
+  {
+    "slug": "da-mudanca-do-void-linux-para-o-nix-os",
+    "title": "Da mudança do Void Linux para o NixOS",
+    "date": "2026-08-10",
+    "description": "Depois de algum tempo usando o Void Linux, decidi mudar novamente de distribuição e começar uma nova experiência com o NixOS.",
+    "image": "/log-images/da-mudanca-do-void-linux-para-o-nix-os.webp",
+    "tags": [
+      "linux",
+      "nixos"
+    ],
+    "readingTime": 3
+  },
+  {
+    "slug": "atualizacoes-do-sistema-de-wallet-e-creditos",
+    "title": "Atualizações do sistema de wallet e créditos",
+    "date": "2026-07-31",
+    "description": "Recentemente finalizei uma camada completa de wallet e créditos na minha plataforma.",
+    "image": "/log-images/atualizacoes-do-sistema-de-wallet-e-creditos.webp",
+    "tags": [
+      "jogos",
+      "backend",
+      "pagamentos"
+    ],
+    "readingTime": 2
+  },
+  {
+    "slug": "atualizacoes-da-minha-plataforma-de-jogos-layout-analytics-e-acessibilidade",
+    "title": "Atualizações da minha plataforma de jogos: layout, analytics e acessibilidade",
+    "date": "2026-07-21",
+    "description": "Nos últimos dias fiz uma série de atualizações importantes na minha plataforma de jogos",
+    "image": "/log-images/atualizacoes-da-minha-plataforma-de-jogos-layout-analytics-e-acessibilidade.webp",
+    "tags": [
+      "jogos",
+      "web",
+      "acessibilidade"
+    ],
+    "readingTime": 3
+  },
+  {
+    "slug": "da-migracao-do-arch-linux-para-o-void-linux",
+    "title": "Da migração do Arch Linux para o Void Linux",
+    "date": "2026-07-17",
+    "description": "a migração trouxe alguns desafios.",
+    "image": "/log-images/da-migracao-do-arch-linux-para-o-void-linux.webp",
+    "tags": [
+      "linux"
+    ],
+    "readingTime": 3
+  },
+  {
+    "slug": "docker-nos-meus-projetos-atuais",
+    "title": "Docker nos meus projetos atuais",
+    "date": "2026-07-13",
+    "description": "Comecei a usar Docker em praticamente todos os meus projetos atuais.",
+    "image": "/log-images/docker-nos-meus-projetos-atuais.webp",
+    "tags": [
+      "docker",
+      "devops"
+    ],
+    "readingTime": 3
+  },
+  {
+    "slug": "deploy-em-producao-a-batalha-vercel-vs-railway-e-por-que-tudo-deu-errado",
+    "title": "Deploy em Produção: A Batalha Vercel vs Railway (E Por Que Tudo Deu Errado)",
+    "date": "2026-07-11",
+    "description": "Pensava que o desenvolvimento árduo tinha acabado. Que após meses de código, debug e design, era só apertar um botão e pronto: produto no ar. Spoiler: eu era otimista demais.",
+    "image": "/log-images/deploy-em-producao-a-batalha-vercel-vs-railway-e-por-que-tudo-deu-errado.webp",
+    "tags": [
+      "deploy",
+      "vercel",
+      "devops"
+    ],
+    "readingTime": 9
+  },
+  {
+    "slug": "construindo-uma-plataforma-de-jogos-web-a-reta-final-onde-os-detalhes-matam",
+    "title": "Construindo uma Plataforma de Jogos Web: A Reta Final (Onde os Detalhes Matam)",
+    "date": "2026-07-07",
+    "description": "sobre a plataforma de jogos",
+    "image": "/log-images/construindo-uma-plataforma-de-jogos-web-a-reta-final-onde-os-detalhes-matam.webp",
+    "tags": [
+      "jogos",
+      "web",
+      "go",
+      "nextjs"
+    ],
+    "readingTime": 6
+  },
+  {
+    "slug": "capitulo-5-metodos-consolidacao-e-criatividade-com-unicode",
+    "title": "Capítulo 5: Métodos — Consolidação e criatividade com Unicode",
+    "date": "2026-06-24",
+    "description": "Livro java 2 didatico",
+    "image": "/log-images/capitulo-5-metodos-consolidacao-e-criatividade-com-unicode.webp",
+    "tags": [
+      "java",
+      "livro"
+    ],
+    "readingTime": 5
+  },
+  {
+    "slug": "task-nest-a-jornada-de-construir-um-full-stack-real",
+    "title": "TaskNest: A jornada de construir um full-stack real",
+    "date": "2026-06-21",
+    "description": "Projeto com começo em 2025",
+    "image": "/log-images/task-nest-a-jornada-de-construir-um-full-stack-real.webp",
+    "tags": [
+      "projeto",
+      "fullstack"
+    ],
+    "readingTime": 5
+  },
+  {
+    "slug": "exercicios-do-capitulo-4-praticando-math-random-e-strings",
+    "title": "Exercícios do Capítulo 4: Praticando Math, Random e Strings",
+    "date": "2026-06-20",
+    "description": "Livro java 2 Ensino Didatico",
+    "image": "/log-images/exercicios-do-capitulo-4-praticando-math-random-e-strings.webp",
+    "tags": [
+      "java",
+      "livro"
+    ],
+    "readingTime": 4
+  },
+  {
+    "slug": "java-ensino-didatico-o-livro",
+    "title": "Java Ensino Didático: O livro",
+    "date": "2026-06-19",
+    "description": "Livro que estou lendo",
+    "image": "/log-images/java-ensino-didatico-o-livro.webp",
+    "tags": [
+      "java",
+      "livro"
+    ],
+    "readingTime": 3
+  },
+  {
+    "slug": "por-que-migrei-meu-blog-para-keystatic-em-vez-de-apenas-usar-markdown",
+    "title": "Por que migrei meu blog para Keystatic em vez de apenas usar Markdown",
+    "date": "2026-06-14",
+    "description": "Usando keystatic",
+    "image": "/log-images/por-que-migrei-meu-blog-para-keystatic-em-vez-de-apenas-usar-markdown.webp",
+    "tags": [
+      "blog",
+      "cms",
+      "astro"
+    ],
+    "readingTime": 2
+  },
+  {
+    "slug": "primeiro-post",
+    "title": "Primeiro Post",
+    "date": "2026-06-13",
+    "description": "Acho que sera util daqui pra frente",
+    "image": "/log-images/primeiro-post.webp",
+    "tags": [],
+    "readingTime": 1
+  }
+]
